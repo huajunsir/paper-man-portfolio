@@ -1,136 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paper Man 纸面小人 — 美术与交互设计案例</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<title>Paper Man — Game Design Case Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#171310; --bg2:#1f1a15; --panel:#262019; --panel2:#2c251d;
-  --line:#3d342a; --amber:#e0a458; --amber-hi:#f0be78; --amber-dim:rgba(224,164,88,.14);
-  --txt:#d9cfbf; --muted:#998d7d; --faint:#6e6455;
-}
-html{scroll-behavior:smooth}
-body{background:var(--bg); color:var(--txt); font-family:'Noto Sans SC',sans-serif; overflow-x:hidden}
-body::before{content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.35; mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
-.disp{font-family:'Oswald','Noto Sans SC',sans-serif; letter-spacing:.04em}
-.serif{font-family:'Noto Serif SC',serif}
-::selection{background:rgba(224,164,88,.35)}
-
-.eyebrow{display:inline-flex; align-items:center; gap:.75rem; font-size:.8rem; letter-spacing:.3em;
-  color:var(--amber); font-weight:700; text-transform:uppercase}
-.eyebrow::before{content:""; width:34px; height:2px; background:var(--amber)}
-
-.panel{background:var(--panel); border:1px solid var(--line); border-radius:6px}
-.tagchip{font-size:.75rem; padding:.28rem .7rem; border:1px solid var(--line); border-radius:3px;
-  color:var(--muted); background:rgba(255,255,255,.02); transition:.25s}
-.tagchip:hover{color:var(--amber-hi); border-color:var(--amber); transform:translateY(-2px)}
-
-.btn{display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.7rem; border-radius:4px;
-  font-weight:700; font-size:.95rem; transition:.3s cubic-bezier(.34,1.56,.64,1); border:1px solid transparent; cursor:pointer}
-.btn-primary{background:linear-gradient(180deg,#e8b06a,#c98a3f); color:#221a10}
-.btn-primary:hover{background:linear-gradient(180deg,#f3c37f,#d99a4c); transform:translateY(-3px); box-shadow:0 12px 28px -10px rgba(224,164,88,.5)}
-.btn-ghost{border-color:var(--line); color:var(--txt); background:rgba(255,255,255,.03)}
-.btn-ghost:hover{border-color:var(--amber); color:var(--amber-hi); transform:translateY(-3px)}
-
-.kbd{display:inline-block; min-width:2.4rem; text-align:center; padding:.35rem .6rem; margin-right:.4rem;
-  background:#33291f; border:1px solid #4a3e30; border-bottom-width:3px; border-radius:4px;
-  font-family:'Oswald',monospace; font-weight:600; font-size:.85rem; color:var(--amber-hi); transition:.2s}
-tr:hover .kbd{border-color:var(--amber); transform:translateY(-1px)}
-
-.figure{border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#0f0c09; position:relative}
-.figure img{display:block; width:100%; transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.figure:hover img{transform:scale(1.04)}
-.figure figcaption{position:absolute; left:0; right:0; bottom:0; z-index:2;
-  padding:2rem 1.1rem .75rem; font-family:'Oswald','Noto Sans SC',sans-serif;
-  font-size:.72rem; font-weight:500; letter-spacing:.16em; color:#e9dfcd;
-  background:linear-gradient(180deg,transparent,rgba(12,9,7,.88));
-  display:flex; align-items:baseline; gap:.55rem; pointer-events:none}
-.figure figcaption::before{content:""; flex-shrink:0; width:16px; height:2px;
-  background:var(--amber); transform:translateY(-3px)}
-.zoomable{cursor:zoom-in}
-
-.evid{background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; transition:.3s}
-.evid:hover{border-color:var(--amber); transform:translateY(-3px)}
-.evid .row{display:grid; grid-template-columns:104px 1fr; gap:1rem; padding:.85rem 1.2rem; font-size:.88rem}
-.evid .row+.row{border-top:1px solid var(--line)}
-.evid .k{color:var(--amber); font-weight:700; font-size:.78rem; letter-spacing:.08em; padding-top:.15em}
-.evid .v{color:var(--muted); line-height:1.7}
-
-.loopnum{font-family:'Oswald'; color:var(--amber); font-weight:700; margin-right:.6rem}
-.reveal{opacity:0; transform:translateY(28px)}
-.chapter{padding:6rem 1.5rem; scroll-margin-top:70px}
-.band{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-.footnote{font-size:.75rem; color:var(--faint)}
-a.navlink{color:var(--muted); font-size:.85rem; transition:.2s}
-a.navlink:hover{color:var(--amber-hi)}
-.langbtn{font-size:.8rem; padding:.35rem .9rem; border:1px solid var(--amber); border-radius:3px;
-  color:var(--amber); font-weight:700; transition:.25s; cursor:pointer}
-.langbtn:hover{background:var(--amber); color:#221a10}
-
-/* side dots */
-#dots{position:fixed; right:18px; top:50%; transform:translateY(-50%); z-index:50; display:flex; flex-direction:column; gap:12px}
-#dots a{width:9px; height:9px; border-radius:50%; background:var(--line); transition:.3s; position:relative}
-#dots a.on{background:var(--amber); transform:scale(1.5); box-shadow:0 0 10px rgba(224,164,88,.6)}
-@media (max-width:1100px){#dots{display:none}}
-
-/* lightbox */
-#lightbox{position:fixed; inset:0; z-index:100; background:rgba(12,9,7,.93); display:none;
-  align-items:center; justify-content:center; cursor:zoom-out; backdrop-filter:blur(6px)}
-#lightbox.open{display:flex}
-#lightbox img{width:92vw; height:88vh; object-fit:contain; border:1px solid var(--line); border-radius:8px;
-  box-shadow:0 30px 80px rgba(0,0,0,.7)}
-#lbCap{position:absolute; bottom:4vh; left:0; right:0; text-align:center; color:var(--muted); font-size:.9rem}
-
-/* mechanic demo */
-#demoCv{width:100%; height:340px; display:block; border-radius:6px; cursor:crosshair; touch-action:none;
-  background:radial-gradient(ellipse at 50% 0%, #241d15, #14100c)}
-.demobtn{padding:.55rem 1.4rem; border-radius:4px; font-weight:700; font-size:.88rem; border:1px solid var(--line);
-  background:rgba(255,255,255,.04); color:var(--txt); cursor:pointer; transition:.25s}
-.demobtn:hover{border-color:var(--amber); color:var(--amber-hi); transform:translateY(-2px)}
-.demobtn.primary{background:linear-gradient(180deg,#e8b06a,#c98a3f); color:#221a10; border:none}
-.demobtn.primary:hover{background:linear-gradient(180deg,#f3c37f,#d99a4c)}
-
-/* hero letters */
-.hletter{display:inline-block}
-/* hero luxe typography */
-.hword-solid{color:#f0be78;
-  text-shadow:0 0 42px rgba(224,164,88,.35),0 6px 26px rgba(0,0,0,.55)}
-.hword-line{color:#e9dfcd;
-  text-shadow:0 0 30px rgba(233,223,205,.18),0 6px 26px rgba(0,0,0,.55)}
-.vlabel{position:absolute; right:1.6rem; top:50%; transform:translateY(-50%) rotate(180deg);
-  writing-mode:vertical-rl; font-family:'Oswald',sans-serif; font-size:.7rem;
-  letter-spacing:.55em; color:var(--faint); z-index:10; user-select:none}
-@media (max-width:1100px){.vlabel{display:none}}
-.eyebrow::before{animation:growline 1.2s cubic-bezier(.2,.8,.2,1) .5s both}
-@keyframes growline{from{width:0}to{width:34px}}
-
-/* video modal */
-#videobox{position:fixed; inset:0; z-index:110; background:rgba(12,9,7,.94); display:none;
-  align-items:center; justify-content:center; backdrop-filter:blur(8px)}
-#videobox.open{display:flex}
-#videobox video{width:min(92vw,1100px); max-height:86vh; border:1px solid var(--line);
-  border-radius:8px; box-shadow:0 30px 80px rgba(0,0,0,.7); background:#000}
-#vbClose{position:absolute; top:3vh; right:3vw; font-size:1.6rem; color:var(--muted);
-  cursor:pointer; border:1px solid var(--line); border-radius:6px; padding:.2rem .8rem; transition:.2s}
-#vbClose:hover{color:var(--amber-hi); border-color:var(--amber)}
-#videoBtn{cursor:pointer}
-
-/* bgm toggle */
-#bgmToggle{position:fixed; right:18px; bottom:18px; z-index:55; width:46px; height:46px; border-radius:50%;
-  border:1px solid var(--line); background:rgba(38,32,25,.92); color:var(--amber); display:flex; align-items:center; justify-content:center;
-  cursor:pointer; transition:.25s; backdrop-filter:blur(6px)}
-#bgmToggle:hover{border-color:var(--amber); color:var(--amber-hi); transform:scale(1.08)}
-#bgmToggle svg{width:22px; height:22px; fill:currentColor; pointer-events:none}
-#bgmToggle.muted{opacity:.55}
-@media (max-width:600px){#bgmToggle{right:12px; bottom:12px; width:42px; height:42px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Kameron:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -141,18 +16,18 @@ a.navlink:hover{color:var(--amber-hi)}
 </button>
 
 <!-- nav -->
-<nav class="fixed top-0 inset-x-0 z-50 border-b border-[--line]" style="background:rgba(23,19,16,.92); backdrop-filter:blur(10px)">
+<nav class="fixed top-0 inset-x-0 z-50 border-b border-[var(--line)]" style="background:rgba(23,19,16,.92); backdrop-filter:blur(10px)">
   <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
     <a href="#cover" class="disp font-bold text-lg tracking-widest" style="color:var(--amber)">PAPER MAN</a>
     <div class="hidden lg:flex gap-7">
-      <a class="navlink" href="#project" data-i18n="nav.project"></a>
-      <a class="navlink" href="#mechanic" data-i18n="nav.mechanic"></a>
+      <a class="navlink" href="#settings" data-i18n="nav.settings"></a>
+      <a class="navlink" href="#iteration" data-i18n="nav.iteration"></a>
+      <a class="navlink" href="#mechanics" data-i18n="nav.mechanics"></a>
       <a class="navlink" href="#level" data-i18n="nav.level"></a>
       <a class="navlink" href="#art" data-i18n="nav.art"></a>
       <a class="navlink" href="#playtest" data-i18n="nav.playtest"></a>
-      <a class="navlink" href="#contribution" data-i18n="nav.contribution"></a>
     </div>
-    <button class="langbtn" id="langBtn" onclick="toggleLang()">English</button>
+    <button class="langbtn" id="langBtn">中文</button>
   </div>
 </nav>
 
@@ -162,7 +37,7 @@ a.navlink:hover{color:var(--amber-hi)}
 
 <!-- ═══ 00 cover ═══ -->
 <header id="cover" class="relative min-h-[94vh] flex items-end overflow-hidden">
-  <img src="assets/cover-room.webp" alt="Paper Man" id="heroImg" class="absolute inset-0 w-full h-full object-cover will-change-transform">
+  <img src="assets/img/cover/cover-room.webp" alt="Paper Man" id="heroImg" class="absolute inset-0 w-full h-full object-cover will-change-transform">
   <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(23,19,16,.55),rgba(23,19,16,.28) 45%,rgba(23,19,16,.95) 90%)"></div>
   <div class="absolute inset-0" style="background:linear-gradient(90deg,rgba(23,19,16,.82),transparent 65%)"></div>
 
@@ -172,9 +47,10 @@ a.navlink:hover{color:var(--amber-hi)}
     <p class="eyebrow reveal" data-i18n="c.cover.eyebrow"></p>
     <h1 id="heroTitle" class="disp font-bold leading-[1.02] mt-5" style="font-size:clamp(3.4rem,10vw,7.5rem)"></h1>
     <p class="serif text-2xl md:text-3xl mt-7 max-w-2xl leading-relaxed reveal" style="color:var(--amber-hi)" data-i18n="c.cover.lead"></p>
+    <p class="mt-4 max-w-xl text-sm leading-relaxed reveal" style="color:var(--muted)" data-i18n="c.cover.body0"></p>
     <div class="mt-7 flex flex-wrap items-center gap-3 reveal">
-      <img src="assets/cover-tool-unity.webp" alt="Unity" class="h-7 rounded-sm opacity-80">
-      <img src="assets/cover-tool-blender.webp" alt="Blender" class="h-7 rounded-sm opacity-80">
+      <img src="assets/img/cover/cover-tool-unity.webp" alt="Unity" class="h-7 rounded-sm opacity-80">
+      <img src="assets/img/cover/cover-tool-blender.webp" alt="Blender" class="h-7 rounded-sm opacity-80">
     </div>
     <div class="mt-9 flex flex-wrap gap-4 reveal">
       <span class="btn btn-primary" data-i18n-title="cta.playHint"><span data-i18n="cta.play"></span><span class="text-xs font-normal opacity-70" data-i18n="cta.playNote"></span></span>
@@ -185,7 +61,7 @@ a.navlink:hover{color:var(--amber-hi)}
 </header>
 
 <!-- info strip -->
-<div class="border-y border-[--line]" style="background:var(--bg2)">
+<div class="border-y border-[var(--line)]" style="background:var(--bg2)">
   <div class="max-w-6xl mx-auto px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
     <div><p class="footnote mb-1" data-i18n="info.dateL"></p><p class="font-medium" data-i18n="info.dateV"></p></div>
     <div><p class="footnote mb-1" data-i18n="info.teamL"></p><p class="font-medium" data-i18n="meta.team"></p></div>
@@ -196,198 +72,317 @@ a.navlink:hover{color:var(--amber-hi)}
 
 <main class="max-w-6xl mx-auto">
 
-<!-- ═══ 01 project ═══ -->
-<section id="project" class="chapter">
-  <p class="eyebrow reveal" data-i18n="c.project.eyebrow"></p>
-  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="c.project.title"></h2>
-  <div class="grid lg:grid-cols-2 gap-10 items-start">
-    <div>
-      <p class="text-lg leading-loose reveal" style="color:var(--amber-hi)" data-i18n="c.project.lead"></p>
-      <p class="mt-5 text-[--muted] leading-loose reveal" data-i18n="c.project.body0"></p>
-    </div>
-    <figure class="figure reveal zoomable"><img src="assets/art-room.webp" data-i18n-alt="alt.artRoom" alt=""><figcaption data-i18n="alt.artRoom"></figcaption></figure>
-  </div>
-</section>
+<!-- ═══ 01 settings ═══ -->
+<section id="settings" class="chapter">
+  <p class="eyebrow reveal" data-i18n="s1.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s1.title"></h2>
 
-<!-- ═══ 02 challenge ═══ -->
-<section id="challenge" class="chapter band">
-  <p class="eyebrow reveal" data-i18n="c.challenge.eyebrow"></p>
-  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="c.challenge.title"></h2>
-  <div class="grid lg:grid-cols-2 gap-10 items-start">
-    <figure class="figure reveal zoomable order-last lg:order-first"><img src="assets/iteration-v4.webp" data-i18n-alt="alt.iterV4" alt=""><figcaption data-i18n="alt.iterV4"></figcaption></figure>
-    <div>
-      <p class="text-lg leading-loose reveal" style="color:var(--amber-hi)" data-i18n="c.challenge.lead"></p>
-      <p class="mt-5 text-[--muted] leading-loose reveal" data-i18n="c.challenge.body0"></p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 03 mechanic + playable demo ═══ -->
-<section id="mechanic" class="chapter">
-  <p class="eyebrow reveal" data-i18n="c.mechanic.eyebrow"></p>
-  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="c.mechanic.title"></h2>
-  <div class="grid lg:grid-cols-2 gap-10 items-start">
-    <div>
-      <p class="text-lg leading-loose reveal" style="color:var(--amber-hi)" data-i18n="c.mechanic.lead"></p>
-      <p class="mt-5 text-[--muted] leading-loose reveal" data-i18n="c.mechanic.body0"></p>
-      <p class="mt-4 text-[--muted] leading-loose reveal" data-i18n="c.mechanic.body1"></p>
-      <figure class="figure reveal zoomable mt-7"><img src="assets/art-key.webp" data-i18n-alt="alt.artKey" alt="" style="min-height:150px; object-fit:cover"><figcaption data-i18n="alt.artKey"></figcaption></figure>
-    </div>
-
-    <!-- playable demo -->
-    <div class="panel p-6 reveal" id="demoPanel">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="disp text-lg font-semibold tracking-widest" style="color:var(--amber)" data-i18n="demo.title"></h3>
-        <span class="footnote" data-i18n="demo.badge"></span>
-      </div>
-      <canvas id="demoCv" width="900" height="340"></canvas>
-      <div class="flex items-center justify-between mt-4 flex-wrap gap-3">
-        <p class="footnote" data-i18n="demo.hint"></p>
-        <div class="flex gap-3">
-          <button class="demobtn primary" id="demoGo" data-i18n="demo.go"></button>
-          <button class="demobtn" id="demoReset" data-i18n="demo.reset"></button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 04 interaction ═══ -->
-<section id="interaction" class="chapter band">
-  <p class="eyebrow reveal" data-i18n="c.interaction.eyebrow"></p>
-  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="c.interaction.title"></h2>
-  <div class="grid lg:grid-cols-2 gap-10 items-start">
-    <div>
-      <p class="text-lg leading-loose reveal" style="color:var(--amber-hi)" data-i18n="c.interaction.lead"></p>
-      <p class="mt-5 text-[--muted] leading-loose reveal" data-i18n="c.interaction.body0"></p>
-      <p class="mt-4 text-[--muted] leading-loose reveal" data-i18n="c.interaction.body1"></p>
-      <figure class="figure reveal zoomable mt-7"><img src="assets/playtest-transition.webp" data-i18n-alt="alt.transition" alt=""><figcaption data-i18n="alt.transition"></figcaption></figure>
+  <div class="grid lg:grid-cols-2 gap-6">
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s1.inspT"></h3>
+      <p class="text-[var(--muted)] leading-loose" data-i18n="s1.insp"></p>
     </div>
     <div class="panel p-7 reveal">
-      <h3 class="disp text-lg font-semibold tracking-widest mb-4" style="color:var(--amber)" data-i18n="ctrl.title"></h3>
-      <table class="w-full text-sm">
-        <tbody class="divide-y divide-[--line]">
-          <tr><td class="py-3 pr-4 whitespace-nowrap"><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span></td><td class="py-3 text-[--muted]" data-i18n="ctrl.move"></td></tr>
-          <tr><td class="py-3 pr-4"><span class="kbd">Tab</span></td><td class="py-3 text-[--muted]" data-i18n="ctrl.tab"></td></tr>
-          <tr><td class="py-3 pr-4"><span class="kbd">Space</span></td><td class="py-3 text-[--muted]" data-i18n="ctrl.space"></td></tr>
-          <tr><td class="py-3 pr-4"><span class="kbd" data-i18n="ctrl.mouseK"></span></td><td class="py-3 text-[--muted]" data-i18n="ctrl.mouse"></td></tr>
-          <tr><td class="py-3 pr-4"><span class="kbd">E</span></td><td class="py-3 text-[--muted]" data-i18n="ctrl.e"></td></tr>
-          <tr><td class="py-3 pr-4"><span class="kbd">R</span></td><td class="py-3 text-[--muted]" data-i18n="ctrl.r"></td></tr>
-        </tbody>
-      </table>
-      <p class="footnote mt-5" data-i18n="ctrl.note"></p>
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s1.resT"></h3>
+      <p class="text-[var(--muted)] leading-loose" data-i18n="s1.res"></p>
     </div>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-12 mb-4 reveal" style="color:var(--amber)" data-i18n="s1.refT"></h3>
+  <div class="grid md:grid-cols-3 gap-6">
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/settings/ref-pedestrian.webp" data-i18n-alt="s1.ref.ped" alt=""><figcaption data-i18n="s1.ref.ped"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/settings/ref-linerider.webp" data-i18n-alt="s1.ref.line" alt=""><figcaption data-i18n="s1.ref.line"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/settings/ref-mario.webp" data-i18n-alt="s1.ref.mario" alt=""><figcaption data-i18n="s1.ref.mario"></figcaption></figure>
+  </div>
+
+  <div class="panel p-7 mt-12 reveal">
+    <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s1.mechT"></h3>
+    <p class="text-[var(--muted)] leading-loose" data-i18n="s1.mech"></p>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-10 mt-12 items-start">
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-4" style="color:var(--amber)" data-i18n="s1.loopT"></h3>
+      <ol class="space-y-2.5 text-sm text-[var(--muted)]">
+        <li><span class="loopnum">01</span><span data-i18n="s1.loop1"></span></li>
+        <li><span class="loopnum">02</span><span data-i18n="s1.loop2"></span></li>
+        <li><span class="loopnum">03</span><span data-i18n="s1.loop3"></span></li>
+        <li><span class="loopnum">04</span><span data-i18n="s1.loop4"></span></li>
+        <li><span class="loopnum">05</span><span data-i18n="s1.loop5"></span></li>
+        <li><span class="loopnum">06</span><span data-i18n="s1.loop6"></span></li>
+        <li><span class="loopnum">07</span><span data-i18n="s1.loop7"></span></li>
+        <li><span class="loopnum">08</span><span data-i18n="s1.loop8"></span></li>
+        <li><span class="loopnum">09</span><span data-i18n="s1.loop9"></span></li>
+      </ol>
+    </div>
+    <figure class="figure paper reveal zoomable max-w-sm mx-auto w-full"><img loading="lazy" src="assets/img/settings/receipt.webp" data-i18n-alt="s1.receiptCap" alt=""><figcaption data-i18n="s1.receiptCap"></figcaption></figure>
+  </div>
+
+  <div class="panel p-7 mt-12 reveal">
+    <h3 class="disp text-lg font-semibold tracking-widest mb-4" style="color:var(--amber)" data-i18n="s1.inputT"></h3>
+    <table class="w-full text-sm">
+      <tbody class="divide-y divide-[var(--line)]">
+        <tr><td class="py-3 pr-4 whitespace-nowrap"><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.move"></td></tr>
+        <tr><td class="py-3 pr-4"><span class="kbd">Tab</span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.tab"></td></tr>
+        <tr><td class="py-3 pr-4"><span class="kbd">Space</span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.space"></td></tr>
+        <tr><td class="py-3 pr-4"><span class="kbd">R</span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.r"></td></tr>
+        <tr><td class="py-3 pr-4"><span class="kbd" data-i18n="ctrl.mouseK"></span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.mouse"></td></tr>
+        <tr><td class="py-3 pr-4"><span class="kbd">E</span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.e"></td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<!-- ═══ 05 level ═══ -->
-<section id="level" class="chapter">
-  <p class="eyebrow reveal" data-i18n="c.level.eyebrow"></p>
-  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="c.level.title"></h2>
-  <p class="text-lg leading-loose max-w-3xl reveal" style="color:var(--amber-hi)" data-i18n="c.level.lead"></p>
-  <div class="grid lg:grid-cols-2 gap-10 mt-6 items-start">
+<!-- ═══ 02 iteration ═══ -->
+<section id="iteration" class="chapter band">
+  <p class="eyebrow reveal" data-i18n="s2.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s2.title"></h2>
+  <p class="text-lg leading-loose max-w-3xl reveal" style="color:var(--amber-hi)" data-i18n="s2.lead"></p>
+
+  <div class="grid lg:grid-cols-2 gap-6 mt-10">
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s2.j1t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s2.j1"></p>
+    </div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s2.j2t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s2.j2"></p>
+    </div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s2.j3t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s2.j3"></p>
+    </div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s2.j4t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s2.j4"></p>
+    </div>
+  </div>
+
+  <div class="panel p-6 mt-10 reveal">
+    <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s2.emoT"></h3>
+    <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s2.emo"></p>
+  </div>
+
+  <p class="footnote mt-10 reveal" data-i18n="gal.hint"></p>
+  <div class="columns-1 md:columns-2 lg:columns-3 gap-6 mt-3">
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-windmill.webp" data-i18n-alt="alt.scWindmill" alt=""><figcaption data-i18n="alt.scWindmill"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-mountain.webp" data-i18n-alt="alt.scMountain" alt=""><figcaption data-i18n="alt.scMountain"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-wall.webp" data-i18n-alt="alt.scWall" alt=""><figcaption data-i18n="alt.scWall"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-routes.webp" data-i18n-alt="alt.scRoutes" alt=""><figcaption data-i18n="alt.scRoutes"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-desk.webp" data-i18n-alt="alt.scDesk" alt=""><figcaption data-i18n="alt.scDesk"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-door.webp" data-i18n-alt="alt.scDoor" alt=""><figcaption data-i18n="alt.scDoor"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-wardrobe.webp" data-i18n-alt="alt.scWardrobe" alt=""><figcaption data-i18n="alt.scWardrobe"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-mirror.webp" data-i18n-alt="alt.scMirror" alt=""><figcaption data-i18n="alt.scMirror"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-corner.webp" data-i18n-alt="alt.scCorner" alt=""><figcaption data-i18n="alt.scCorner"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-subtitle.webp" data-i18n-alt="alt.scSubtitle" alt=""><figcaption data-i18n="alt.scSubtitle"></figcaption></figure>
+  </div>
+</section>
+
+<!-- ═══ 03 mechanics ═══ -->
+<section id="mechanics" class="chapter">
+  <p class="eyebrow reveal" data-i18n="s3.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s3.title"></h2>
+
+  <div class="grid lg:grid-cols-2 gap-10 items-start">
     <div>
-      <p class="text-[--muted] leading-loose reveal" data-i18n="c.level.body0"></p>
-      <p class="mt-4 text-[--muted] leading-loose reveal" data-i18n="c.level.body1"></p>
-      <div class="panel p-6 mt-7 reveal">
-        <h3 class="disp text-lg font-semibold tracking-widest mb-4" style="color:var(--amber)" data-i18n="loop.title"></h3>
-        <ol class="space-y-2.5 text-sm text-[--muted]">
-          <li><span class="loopnum">01</span><span data-i18n="loop.1"></span></li>
-          <li><span class="loopnum">02</span><span data-i18n="loop.2"></span></li>
-          <li><span class="loopnum">03</span><span data-i18n="loop.3"></span></li>
-          <li><span class="loopnum">04</span><span data-i18n="loop.4"></span></li>
-          <li><span class="loopnum">05</span><span data-i18n="loop.5"></span></li>
-          <li><span class="loopnum">06</span><span data-i18n="loop.6"></span></li>
-        </ol>
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3 reveal" style="color:var(--amber)" data-i18n="s3.charT"></h3>
+      <p class="text-lg leading-loose reveal" style="color:var(--amber-hi)" data-i18n="s3.char"></p>
+      <p class="mt-4 text-[var(--muted)] leading-loose reveal" data-i18n="s3.charNote"></p>
+      <div class="grid grid-cols-2 gap-4 mt-7">
+        <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/mechanics/char-sketch.webp" data-i18n-alt="alt.charSketch" alt=""><figcaption data-i18n="alt.charSketch"></figcaption></figure>
+        <figure class="figure paper reveal zoomable"><img loading="lazy" src="assets/img/mechanics/char-sketch-2.webp" data-i18n-alt="alt.charSketch2" alt=""><figcaption data-i18n="alt.charSketch2"></figcaption></figure>
       </div>
     </div>
-    <figure class="figure reveal zoomable"><img src="assets/level-flow.webp" data-i18n-alt="alt.levelFlow" alt=""><figcaption data-i18n="alt.levelFlow"></figcaption></figure>
-  </div>
-</section>
-
-<!-- ═══ 06 art ═══ -->
-<section id="art" class="chapter band">
-  <p class="eyebrow reveal" data-i18n="c.art.eyebrow"></p>
-  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="c.art.title"></h2>
-  <p class="text-lg leading-loose max-w-3xl reveal" style="color:var(--amber-hi)" data-i18n="c.art.lead"></p>
-  <div class="grid lg:grid-cols-2 gap-10 mt-6">
-    <p class="text-[--muted] leading-loose reveal" data-i18n="c.art.body0"></p>
-    <p class="text-[--muted] leading-loose reveal" data-i18n="c.art.body1"></p>
-  </div>
-  <p class="footnote mt-8 reveal" data-i18n="gal.hint"></p>
-  <div class="columns-1 md:columns-2 gap-6 mt-3">
-    <figure class="figure reveal zoomable pimg break-inside-avoid mb-6"><img src="assets/art-room-comparison.webp" data-i18n-alt="alt.artCompare" alt=""><figcaption data-i18n="alt.artCompare"></figcaption></figure>
-    <figure class="figure reveal zoomable pimg break-inside-avoid mb-6"><img src="assets/art-room-props.webp" data-i18n-alt="alt.artProps" alt=""><figcaption data-i18n="alt.artProps"></figcaption></figure>
-    <figure class="figure reveal zoomable pimg break-inside-avoid mb-6"><img src="assets/art-poster.webp" data-i18n-alt="alt.artPoster" alt=""><figcaption data-i18n="alt.artPoster"></figcaption></figure>
-    <figure class="figure reveal zoomable pimg break-inside-avoid mb-6"><img src="assets/art-blender-workspace.webp" data-i18n-alt="alt.artBlender" alt=""><figcaption data-i18n="alt.artBlender"></figcaption></figure>
-  </div>
-</section>
-
-<!-- ═══ 07 playtest ═══ -->
-<section id="playtest" class="chapter">
-  <p class="eyebrow reveal" data-i18n="c.playtest.eyebrow"></p>
-  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="c.playtest.title"></h2>
-  <p class="text-lg leading-loose max-w-3xl reveal" style="color:var(--amber-hi)" data-i18n="c.playtest.lead"></p>
-  <div class="grid lg:grid-cols-2 gap-10 mt-6">
-    <p class="text-[--muted] leading-loose reveal" data-i18n="c.playtest.body0"></p>
-    <p class="text-[--muted] leading-loose reveal" data-i18n="c.playtest.body1"></p>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s3.narrT"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s3.narr"></p>
+      <figure class="figure reveal zoomable mt-6"><img loading="lazy" src="assets/img/mechanics/narrative-fail.webp" data-i18n-alt="alt.narrFail" alt=""><figcaption data-i18n="alt.narrFail"></figcaption></figure>
+    </div>
   </div>
 
   <div class="grid lg:grid-cols-2 gap-6 mt-10">
-    <div class="evid reveal">
-      <div class="row"><span class="k" data-i18n="evid.problem"></span><span class="v" data-i18n="ev.0.problem"></span></div>
-      <div class="row"><span class="k" data-i18n="evid.observation"></span><span class="v" data-i18n="ev.0.observation"></span></div>
-      <div class="row"><span class="k" data-i18n="evid.decision"></span><span class="v" data-i18n="ev.0.decision"></span></div>
-      <div class="row"><span class="k" data-i18n="evid.change"></span><span class="v" data-i18n="ev.0.change"></span></div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s3.camT"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s3.cam"></p>
     </div>
-    <div class="evid reveal">
-      <div class="row"><span class="k" data-i18n="evid.problem"></span><span class="v" data-i18n="ev.1.problem"></span></div>
-      <div class="row"><span class="k" data-i18n="evid.observation"></span><span class="v" data-i18n="ev.1.observation"></span></div>
-      <div class="row"><span class="k" data-i18n="evid.decision"></span><span class="v" data-i18n="ev.1.decision"></span></div>
-      <div class="row"><span class="k" data-i18n="evid.change"></span><span class="v" data-i18n="ev.1.change"></span></div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s3.goalT"></h3>
+      <div class="space-y-3 text-sm text-[var(--muted)] leading-relaxed">
+        <p><span class="loopnum" data-i18n="s3.goal1k"></span><span data-i18n="s3.goal1"></span></p>
+        <p><span class="loopnum" data-i18n="s3.goal2k"></span><span data-i18n="s3.goal2"></span></p>
+        <p><span class="loopnum" data-i18n="s3.goal3k"></span><span data-i18n="s3.goal3"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-12 mb-4 reveal" style="color:var(--amber)" data-i18n="s3.flowT"></h3>
+  <div class="grid md:grid-cols-2 gap-6 items-start">
+    <figure class="figure paper reveal zoomable max-w-xs mx-auto w-full"><img loading="lazy" src="assets/img/mechanics/flowchart.webp" data-i18n-alt="s3.flowCap" alt=""><figcaption data-i18n="s3.flowCap"></figcaption></figure>
+    <figure class="figure paper reveal zoomable max-w-xs mx-auto w-full"><img loading="lazy" src="assets/img/mechanics/metrics.webp" data-i18n-alt="s3.metricsCap" alt=""><figcaption data-i18n="s3.metricsCap"></figcaption></figure>
+  </div>
+
+  <!-- playable demo -->
+  <div class="panel p-6 mt-12 reveal" id="demoPanel">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="disp text-lg font-semibold tracking-widest" style="color:var(--amber)" data-i18n="demo.title"></h3>
+      <span class="footnote" data-i18n="demo.badge"></span>
+    </div>
+    <canvas id="demoCv" width="900" height="340"></canvas>
+    <div class="flex items-center justify-between mt-4 flex-wrap gap-3">
+      <p class="footnote" data-i18n="demo.hint"></p>
+      <div class="flex gap-3">
+        <button class="demobtn primary" id="demoGo" data-i18n="demo.go"></button>
+        <button class="demobtn" id="demoReset" data-i18n="demo.reset"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 level ═══ -->
+<section id="level" class="chapter band">
+  <p class="eyebrow reveal" data-i18n="s4.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s4.title"></h2>
+  <p class="text-lg leading-loose max-w-3xl reveal" style="color:var(--amber-hi)" data-i18n="s4.lead"></p>
+
+  <h3 class="subh reveal" data-i18n="s4.sub1"></h3>
+  <p class="footnote mt-6 mb-2 reveal" data-i18n="s4.sub1a"></p>
+  <div class="columns-2 md:columns-3 lg:columns-5 gap-4">
+    <figure class="figure paper reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/level/sketch-room.webp" data-i18n-alt="alt.skRoom" alt=""><figcaption data-i18n="alt.skRoom"></figcaption></figure>
+    <figure class="figure paper reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/level/sketch-perspective.webp" data-i18n-alt="alt.skPersp" alt=""><figcaption data-i18n="alt.skPersp"></figcaption></figure>
+    <figure class="figure paper reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/level/sketch-windmill.webp" data-i18n-alt="alt.skWindmill" alt=""><figcaption data-i18n="alt.skWindmill"></figcaption></figure>
+    <figure class="figure paper reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/level/sketch-figure.webp" data-i18n-alt="alt.skFigure" alt=""><figcaption data-i18n="alt.skFigure"></figcaption></figure>
+    <figure class="figure paper reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/level/sketch-routes.webp" data-i18n-alt="alt.skRoutes" alt=""><figcaption data-i18n="alt.skRoutes"></figcaption></figure>
+  </div>
+  <p class="footnote mt-4 mb-2 reveal" data-i18n="s4.sub1b"></p>
+  <div class="grid md:grid-cols-3 gap-6">
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/blockout-render.webp" data-i18n-alt="alt.boRender" alt=""><figcaption data-i18n="alt.boRender"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/blockout-blender.webp" data-i18n-alt="alt.boBlender" alt=""><figcaption data-i18n="alt.boBlender"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/texture-blender.webp" data-i18n-alt="alt.texBlender" alt=""><figcaption data-i18n="alt.texBlender"></figcaption></figure>
+  </div>
+  <p class="footnote mt-6 mb-2 reveal" data-i18n="s4.sub1c"></p>
+  <div class="grid md:grid-cols-2 gap-6">
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/topdown-gray.webp" data-i18n-alt="alt.topdownGray" alt=""><figcaption data-i18n="alt.topdownGray"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/topdown-textured.webp" data-i18n-alt="alt.topdown" alt=""><figcaption data-i18n="alt.topdown"></figcaption></figure>
+  </div>
+
+  <h3 class="subh reveal" data-i18n="s4.sub2"></h3>
+  <p class="footnote mt-6 mb-2 reveal" data-i18n="s4.sub2b"></p>
+  <div class="grid md:grid-cols-2 gap-6">
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/texture-flats.webp" data-i18n-alt="alt.texFlats" alt=""><figcaption data-i18n="alt.texFlats"></figcaption></figure>
+    <figure class="figure paper reveal zoomable"><img loading="lazy" src="assets/img/level/texture-windmill.webp" data-i18n-alt="alt.texWindmill" alt=""><figcaption data-i18n="alt.texWindmill"></figcaption></figure>
+  </div>
+
+  <h3 class="subh reveal" data-i18n="s4.sub3"></h3>
+  <div class="grid md:grid-cols-2 gap-6 mt-6">
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/unity-papers.webp" data-i18n-alt="alt.unityPapers" alt=""><figcaption data-i18n="alt.unityPapers"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/unity-room.webp" data-i18n-alt="alt.unityRoom" alt=""><figcaption data-i18n="alt.unityRoom"></figcaption></figure>
+  </div>
+</section>
+
+<!-- ═══ 05 art ═══ -->
+<section id="art" class="chapter">
+  <p class="eyebrow reveal" data-i18n="s5.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s5.title"></h2>
+
+  <div class="grid lg:grid-cols-2 gap-6">
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s5.dc1t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s5.dc1"></p>
+    </div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s5.dc2t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s5.dc2"></p>
     </div>
   </div>
 
   <p class="footnote mt-10 reveal" data-i18n="gal.hint"></p>
   <div class="columns-1 md:columns-2 lg:columns-3 gap-6 mt-3">
-    <figure class="figure reveal zoomable pimg break-inside-avoid mb-6"><img src="assets/playtest-drawing.webp" data-i18n-alt="alt.ptDrawing" alt=""><figcaption data-i18n="alt.ptDrawing"></figcaption></figure>
-    <figure class="figure reveal zoomable pimg break-inside-avoid mb-6"><img src="assets/playtest-movement.webp" data-i18n-alt="alt.ptMovement" alt=""><figcaption data-i18n="alt.ptMovement"></figcaption></figure>
-    <figure class="figure reveal zoomable pimg break-inside-avoid mb-6"><img src="assets/playtest-collision.webp" data-i18n-alt="alt.ptCollision" alt=""><figcaption data-i18n="alt.ptCollision"></figcaption></figure>
-    <figure class="figure reveal zoomable pimg break-inside-avoid mb-6"><img src="assets/playtest-audio.webp" data-i18n-alt="alt.ptAudio" alt=""><figcaption data-i18n="alt.ptAudio"></figcaption></figure>
-    <figure class="figure reveal zoomable pimg break-inside-avoid mb-6"><img src="assets/playtest-level.webp" data-i18n-alt="alt.ptLevel" alt=""><figcaption data-i18n="alt.ptLevel"></figcaption></figure>
-    <figure class="figure reveal zoomable pimg break-inside-avoid mb-6"><img src="assets/iter-row1.jpg" data-i18n-alt="alt.iterBoard3" alt=""><figcaption data-i18n="alt.iterBoard3"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-wide.webp" data-i18n-alt="alt.roomWide" alt=""><figcaption data-i18n="alt.roomWide"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-posters.webp" data-i18n-alt="alt.roomPosters" alt=""><figcaption data-i18n="alt.roomPosters"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-desk.webp" data-i18n-alt="alt.roomDesk" alt=""><figcaption data-i18n="alt.roomDesk"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-bright.webp" data-i18n-alt="alt.roomBright" alt=""><figcaption data-i18n="alt.roomBright"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-dim.webp" data-i18n-alt="alt.roomDim" alt=""><figcaption data-i18n="alt.roomDim"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-gray.webp" data-i18n-alt="alt.roomGray" alt=""><figcaption data-i18n="alt.roomGray"></figcaption></figure>
   </div>
+
+  <div class="grid lg:grid-cols-2 gap-10 mt-10 items-start">
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s5.guideT"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s5.guide"></p>
+    </div>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/art/guidance-arrows.webp" data-i18n-alt="alt.guideArrows" alt=""><figcaption data-i18n="alt.guideArrows"></figcaption></figure>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-14 mb-6 reveal" style="color:var(--amber)" data-i18n="s5.msT"></h3>
+  <div class="timeline reveal">
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms1d"></span><p data-i18n="s5.ms1"></p></div>
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms2d"></span><p data-i18n="s5.ms2"></p></div>
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms3d"></span><p data-i18n="s5.ms3"></p></div>
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms4d"></span><p data-i18n="s5.ms4"></p></div>
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms5d"></span><p data-i18n="s5.ms5"></p></div>
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms6d"></span><p data-i18n="s5.ms6"></p></div>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-14 mb-4 reveal" style="color:var(--amber)" data-i18n="s5.processT"></h3>
+  <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/art/process-blender.webp" data-i18n-alt="alt.processBlender" alt=""><figcaption data-i18n="alt.processBlender"></figcaption></figure>
 </section>
 
-<!-- ═══ 08 contribution ═══ -->
-<section id="contribution" class="chapter band">
-  <p class="eyebrow reveal" data-i18n="c.contribution.eyebrow"></p>
-  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="c.contribution.title"></h2>
-  <div class="max-w-3xl">
-    <p class="text-lg leading-loose reveal" style="color:var(--amber-hi)" data-i18n="c.contribution.lead"></p>
-    <p class="mt-5 text-[--muted] leading-loose reveal" data-i18n="c.contribution.body0"></p>
-    <p class="mt-4 text-[--muted] leading-loose reveal" data-i18n="c.contribution.body1"></p>
-  </div>
-</section>
+<!-- ═══ 06 playtest ═══ -->
+<section id="playtest" class="chapter band">
+  <p class="eyebrow reveal" data-i18n="s6.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s6.title"></h2>
+  <p class="text-lg leading-loose max-w-3xl reveal" style="color:var(--amber-hi)" data-i18n="s6.lead"></p>
 
-<!-- ═══ 09 reflection ═══ -->
-<section id="reflection" class="chapter">
-  <p class="eyebrow reveal" data-i18n="c.reflection.eyebrow"></p>
-  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="c.reflection.title"></h2>
-  <div class="max-w-3xl">
-    <p class="text-lg leading-loose reveal" style="color:var(--amber-hi)" data-i18n="c.reflection.lead"></p>
-    <p class="mt-5 text-[--muted] leading-loose reveal" data-i18n="c.reflection.body0"></p>
-    <p class="mt-4 text-[--muted] leading-loose reveal" data-i18n="c.reflection.body1"></p>
+  <h3 class="disp text-lg font-semibold tracking-widest mt-10 mb-5 reveal" style="color:var(--amber)" data-i18n="s6.fbT"></h3>
+  <div class="grid lg:grid-cols-2 gap-6">
+    <div class="evid reveal">
+      <div class="row"><span class="k" data-i18n="s6.f1k"></span><span class="v" data-i18n="s6.f1"></span></div>
+      <div class="row"><span class="k" data-i18n="s6.u1k"></span><span class="v" data-i18n="s6.u1"></span></div>
+    </div>
+    <div class="evid reveal">
+      <div class="row"><span class="k" data-i18n="s6.f1k"></span><span class="v" data-i18n="s6.f2"></span></div>
+      <div class="row"><span class="k" data-i18n="s6.u1k"></span><span class="v" data-i18n="s6.u2"></span></div>
+    </div>
+    <div class="evid reveal">
+      <div class="row"><span class="k" data-i18n="s6.f1k"></span><span class="v" data-i18n="s6.f3"></span></div>
+      <div class="row"><span class="k" data-i18n="s6.u1k"></span><span class="v" data-i18n="s6.u3"></span></div>
+    </div>
+    <div class="evid reveal">
+      <div class="row"><span class="k" data-i18n="s6.f1k"></span><span class="v" data-i18n="s6.f4"></span></div>
+      <div class="row"><span class="k" data-i18n="s6.u1k"></span><span class="v" data-i18n="s6.u4"></span></div>
+    </div>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-12 mb-2 reveal" style="color:var(--amber)" data-i18n="s6.photoT"></h3>
+  <p class="footnote mb-3 reveal" data-i18n="gal.hint"></p>
+  <div class="columns-1 md:columns-2 gap-6">
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/playtest/photo-laptop.webp" data-i18n-alt="alt.ptLaptop" alt=""><figcaption data-i18n="alt.ptLaptop"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/playtest/photo-player.webp" data-i18n-alt="alt.ptPlayer" alt=""><figcaption data-i18n="alt.ptPlayer"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/playtest/photo-exhibition.webp" data-i18n-alt="alt.ptExhibition" alt=""><figcaption data-i18n="alt.ptExhibition"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/playtest/photo-crowd.webp" data-i18n-alt="alt.ptCrowd" alt=""><figcaption data-i18n="alt.ptCrowd"></figcaption></figure>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-8 mb-4 reveal" style="color:var(--amber)" data-i18n="s6.mgmtT"></h3>
+  <div class="columns-2 lg:columns-4 gap-4">
+    <figure class="figure reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/playtest/mgmt-assets.webp" data-i18n-alt="alt.mgmtAssets" alt=""><figcaption data-i18n="alt.mgmtAssets"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/playtest/mgmt-files.webp" data-i18n-alt="alt.mgmtFiles" alt=""><figcaption data-i18n="alt.mgmtFiles"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/playtest/mgmt-uv.webp" data-i18n-alt="alt.mgmtUv" alt=""><figcaption data-i18n="alt.mgmtUv"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/playtest/mgmt-grid.webp" data-i18n-alt="alt.mgmtGrid" alt=""><figcaption data-i18n="alt.mgmtGrid"></figcaption></figure>
+  </div>
+
+  <div class="panel p-7 mt-12 reveal">
+    <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s6.futureT"></h3>
+    <p class="text-[var(--muted)] leading-loose" data-i18n="s6.future"></p>
   </div>
 </section>
 
 </main>
 
-<footer class="border-t border-[--line]" style="background:var(--bg2)">
+<footer class="border-t border-[var(--line)]" style="background:var(--bg2)">
   <div class="max-w-6xl mx-auto px-6 py-14 text-center">
     <p class="disp text-xl font-semibold tracking-[.3em] reveal" style="color:var(--amber)">PAPER MAN</p>
-    <p class="serif mt-3 text-[--muted] reveal" data-i18n="footer.tagline"></p>
-    <div class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-[--faint] reveal">
+    <p class="serif mt-3 text-[var(--muted)] reveal" data-i18n="footer.tagline"></p>
+    <div class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-[var(--faint)] reveal">
       <span data-i18n="footer.meta1"></span><span>·</span><span data-i18n="footer.meta2"></span><span>·</span>
       <span class="underline decoration-dotted underline-offset-4" data-i18n="footer.video"></span>
     </div>
@@ -395,448 +390,6 @@ a.navlink:hover{color:var(--amber-hi)}
   </div>
 </footer>
 
-<script>
-const COPY = {
-  zh: {
-    "nav.project":"项目概览","nav.mechanic":"核心机制","nav.level":"第一关","nav.art":"美术创作","nav.playtest":"测试迭代","nav.contribution":"我的贡献",
-    "meta.role":"美术与交互主导","meta.team":"四人团队","meta.format":"二维—三维解谜平台游戏",
-    "cta.play":"▶ 在线试玩","cta.playNote":"（WebGL 版筹备中）","cta.playHint":"WebGL 版本发布到 itch.io 后上线",
-    "cta.video":"🎬 观看介绍视频","cta.videoNote":"（54 秒 · 配乐版）","cta.videoHint":"点击播放网站介绍视频",
-    "cta.scroll":"↓ 向下滚动，翻开这个案例",
-    "info.dateL":"制作时间","info.dateV":"2026 年 7 月","info.teamL":"团队","info.genreL":"类型","info.genreV":"叙事解谜 · 2D 平台跳跃","info.techL":"技术栈",
-    "c.cover.eyebrow":"00 / 精选作品",
-    "c.cover.lead":"消耗自己，画出离开的路。一款关于自我怀疑、空间穿越与重获行动力量的二维—三维解谜平台游戏。",
-    "c.cover.body0":"我在四人团队中主导美术与交互设计；为叙事、项目管理与关卡设计作出贡献；参与整体游戏策划。",
-    "c.project.eyebrow":"01 / 项目概览","c.project.title":"被困在创作者房间里的纸片人",
-    "c.project.lead":"纸片人在纸张、海报、抽屉和电脑屏幕之间穿行，最终打开房门，解救创造了它却被失败困住的游戏开发者。",
-    "c.project.body0":"这些二维世界并非彼此割裂的关卡，而是附着于同一间三维房间的可进入表面。玩家在两种维度之间建立联系，逐步读懂房间，也读懂角色与创作者彼此映照的处境。",
-    "c.challenge.eyebrow":"02 / 设计命题","c.challenge.title":"让焦虑成为可操作的空间",
-    "c.challenge.lead":"我们希望把重复生活、自我怀疑与走出舒适区，从抽象主题转化为玩家能够感知、选择并承担后果的行动。",
-    "c.challenge.body0":"核心问题是：如果前进必须放弃自己的一部分，玩家是否仍愿意迈出下一步？因此，道路不会由系统免费提供，而要由角色用自身的身体线条画出。",
-    "c.mechanic.eyebrow":"03 / 核心机制","c.mechanic.title":"身体就是线",
-    "c.mechanic.lead":"同一根线同时承担身体、生命、道路与资源四种意义：画得越远，角色剩余的身体越短。",
-    "c.mechanic.body0":"玩家先绘制可行走的平台，再用变短的身体跨越空隙；取得钥匙后，身体线长得到恢复。探索、消耗、回收与返回由此构成一套可见的资源循环。",
-    "c.mechanic.body1":"机制的规则、视觉反馈与叙事隐喻使用同一种语言：每一次前进都留下代价，而恢复也成为继续行动的理由。",
-    "demo.title":"亲手试试 · 画线救小人","demo.badge":"可交互演示",
-    "demo.hint":"按住鼠标画一条连接两岸的线（会消耗身体线条），然后点「出发」。",
-    "demo.go":"出发 →","demo.reset":"R 重置","demo.meter":"身体线条",
-    "demo.win":"拿到钥匙！身体线条恢复了 ✦","demo.fall":"线不够长，小人掉下去了…… 再画一次",
-    "demo.need":"先画一条线再出发",
-    "c.interaction.eyebrow":"04 / 交互设计","c.interaction.title":"每次输入都要解释空间关系",
-    "c.interaction.lead":"移动、绘制、互动与视角切换共同帮助玩家理解：二维表面如何附着在三维房间中，又如何成为可通行的路径。",
-    "c.interaction.body0":"交互围绕玩家意图组织：移动与跳跃确认落点，绘制把资源变成道路，二维—三维切换揭示表面与房间的对应关系，重置则让试错保持可控。",
-    "c.interaction.body1":"视觉与声音反馈需要及时说明状态变化。测试中出现的移动手感与碰撞边缘卡顿，也成为调整控制响应和空间边界的重要依据。",
-    "ctrl.title":"操作 · CONTROLS","ctrl.move":"方向移动","ctrl.tab":"进入 / 退出 2D 小人操控模式","ctrl.space":"跳跃",
-    "ctrl.mouseK":"鼠标左键","ctrl.mouse":"画线条（消耗身体资源）","ctrl.e":"互动","ctrl.r":"重置关卡",
-    "ctrl.note":"* 键位提示也作为剧情道具内置在游戏中（展板小票），玩家在叙事中自然习得操作。",
-    "c.level.eyebrow":"05 / 第一关","c.level.title":"从纸面到房门",
-    "c.level.lead":"玩家依次穿过纸张、海报、抽屉和电脑屏幕，最后改变三维房门的位置，完成从局部路径到整体营救的跨越。",
-    "c.level.body0":"关卡以二维探索与三维观察交替推进：环境线索引导下一处入口，回溯则验证玩家是否真正理解线长管理与两种维度之间的映射。",
-    "c.level.body1":"房门既是路线终点，也是空间谜题的一部分。玩家必须重新理解房间的布局，才能把此前分散的行动收束为一次有意义的离开。",
-    "loop.title":"游戏流程 · GAME LOOP",
-    "loop.1":"3D 房间探索，触发三件物体剧情","loop.2":"被引导至电脑桌前，Tab 进入 2D 模式",
-    "loop.3":"消耗线条闯关，收集各关隐藏钥匙","loop.4":"通过 1–3 关，获得 key5，抵达墙上海报",
-    "loop.5":"开锁失败：线条不足 → 回退旧关积攒资源","loop.6":"成功开门，3D 角色走出房间，游戏成功",
-    "c.art.eyebrow":"06 / 美术创作","c.art.title":"脆弱纸面与压迫房间",
-    "c.art.lead":"手绘线条、像素动画与旧纸肌理保留纸片人的轻盈和脆弱；昏暗、杂乱的三维房间则制造尺度与情绪上的压力。",
-    "c.art.body0":"我主导的美术方向让角色状态直接进入画面语言：身体线条的缺失必须既能被玩家识别，也要保留纸面材料的触感与不完美。",
-    "c.art.body1":"角色、钥匙、房间道具、可进入海报与场景光线在迭代中共同服务于空间可读性和主题表达，而不仅是形成统一风格。",
-    "gal.hint":"⌕ 点击图片可放大查看",
-    "c.playtest.eyebrow":"07 / 测试与迭代","c.playtest.title":"把新奇概念变成可理解的体验",
-    "c.playtest.lead":"测试暴露出关卡完整度、视听反馈、移动手感与碰撞卡顿等问题，让团队能够从真实操作中判断概念与体验之间的距离。",
-    "c.playtest.body0":"玩家在移动中感到不顺畅、或在碰撞边缘被卡住，是测试中记录到的现象。下一步需要验证控制响应与碰撞边界是否清楚传达设计意图，再据此规划移动和碰撞表现的迭代。",
-    "c.playtest.body1":"路线、状态变化或阶段目标不够清楚的观察，也为下一步完善关卡引导与视听反馈提供方向。这里呈现的是问题与计划，而不是未经验证的归因或缺少来源的量化结论。",
-    "c.contribution.eyebrow":"08 / 我的贡献","c.contribution.title":"在视觉、输入与叙事之间建立一致性",
-    "c.contribution.lead":"我主导美术方向与交互设计；在叙事、项目管理与关卡设计中作出贡献；并参与整体游戏策划，让不同环节围绕“身体即道路”的核心隐喻收束。",
-    "c.contribution.body0":"主导工作包括建立纸面与暗室的视觉关系、组织美术迭代，并把移动、绘制、视角切换与状态反馈转译为清晰的玩家意图。",
-    "c.contribution.body1":"我为叙事、进度协调与关卡路径作出贡献，并参与整体游戏策划；游戏实现与最终团队成果始终按共同协作呈现，不归为个人独立完成。",
-    "c.reflection.eyebrow":"09 / 反思与未来","c.reflection.title":"让规则像概念一样精确",
-    "c.reflection.lead":"下一轮迭代应进一步明确线长消耗、钥匙恢复与失败条件，同时强化玩家身份、路线引导和视听状态反馈。",
-    "c.reflection.body0":"Paper Man 让我看到，鲜明隐喻只是起点；只有当规则、输入、关卡与画面都能稳定解释同一件事时，玩家才会真正理解它。",
-    "c.reflection.body1":"这次四人协作也让我形成了跨学科工作方法：以体验目标连接主题、机制、交互与美术，并用测试暴露的具体问题推动下一次判断。",
-    "evid.problem":"问题","evid.observation":"观察","evid.decision":"决策","evid.change":"改动",
-    "ev.0.problem":"移动反馈与碰撞边界没有始终清楚传达玩家的操作意图。",
-    "ev.0.observation":"测试记录到玩家移动时感到不顺畅，并会在部分碰撞边缘被卡住。",
-    "ev.0.decision":"下一步先验证控制响应与碰撞边界是否清楚传达设计意图，再决定具体调整。",
-    "ev.0.change":"下一轮拟议改动：依据验证结果规划移动反馈与碰撞表现的调整；当前证据只支持这项计划。",
-    "ev.1.problem":"关卡路线、状态变化与阶段目标的可读性，以及视听反馈的完整度仍有缺口。",
-    "ev.1.observation":"测试记录显示路线、状态变化与即时目标不够清楚，并暴露出关卡完整度与视听反馈问题。",
-    "ev.1.decision":"下一步验证关卡引导和视听状态反馈能否帮助玩家理解路线与当前目标。",
-    "ev.1.change":"下一轮拟议改动：依据后续验证完善关卡引导与视听反馈；现有证据尚不足以声称结果。",
-    "alt.artRoom":"承载二维表面的三维房间场景","alt.iterV4":"第四版游戏开发迭代画面","alt.artKey":"恢复身体线条的钥匙道具设计",
-    "alt.transition":"门边对话与二维三维空间切换画面","alt.levelFlow":"风车山丘与房屋之间的红蓝路线流程草图",
-    "alt.artCompare":"同一房间场景的贴图渲染与灰模对照","alt.artProps":"衣柜、书桌和公告板的房间道具灰模",
-    "alt.artPoster":"可进入海报表面的场景美术","alt.artBlender":"在 Blender 中制作房间场景的工作界面",
-    "alt.ptDrawing":"玩家在电脑前测试绘制路线核心机制","alt.ptMovement":"展会现场测试移动与操作反馈",
-    "alt.ptCollision":"团队围看电脑测试操作与碰撞反馈","alt.ptAudio":"玩家测试关卡音效与视觉表现完整度","alt.ptLevel":"带蓝色标注的关卡路线与可读性检查",
-    "alt.iterBoard3":"第三版机制迭代展板 · 从云朵到瀑布的关卡流程",
-    "footer.tagline":"消耗自己，画出离开的路",
-    "footer.meta1":"四人团队项目 · 2026.7","footer.meta2":"美术与交互主导","footer.video":"介绍视频已上线 · 实机演示（待补充）",
-    "footer.note":"文案与图片素材取自项目 Figma 设计文档与展会试玩记录 · 团队成果按共同协作呈现"
-  },
-  en: {
-    "nav.project":"Project","nav.mechanic":"Mechanic","nav.level":"Level 01","nav.art":"Art Direction","nav.playtest":"Playtest","nav.contribution":"Contribution",
-    "meta.role":"Art & Interaction Lead","meta.team":"Team of four","meta.format":"2D–3D puzzle platformer",
-    "cta.play":"▶ Play in Browser","cta.playNote":"(WebGL build in preparation)","cta.playHint":"Available once the WebGL build ships to itch.io",
-    "cta.video":"🎬 Watch the Intro Film","cta.videoNote":"(54s · with music)","cta.videoHint":"Play the portfolio intro video",
-    "cta.scroll":"↓ Scroll to open the case study",
-    "info.dateL":"Production","info.dateV":"July 2026","info.teamL":"Team","info.genreL":"Genre","info.genreV":"Narrative puzzle · 2D platformer","info.techL":"Tech stack",
-    "c.cover.eyebrow":"00 / Selected Work",
-    "c.cover.lead":"Draw yourself a way out. A 2D–3D puzzle platformer about consuming parts of yourself to build a path forward.",
-    "c.cover.body0":"In a four-person team, I led art and interaction; contributed to narrative, project management, and level design; and participated in overall game planning.",
-    "c.project.eyebrow":"01 / The Project","c.project.title":"A paper figure trapped in its creator’s room",
-    "c.project.lead":"The paper figure travels through sheets, posters, drawers, and computer screens before opening the room door to rescue the creator who made it and became trapped by failure.",
-    "c.project.body0":"These 2D worlds are not disconnected stages. They are playable surfaces embedded in one 3D room, asking the player to connect two spatial systems while uncovering how the figure and its creator mirror one another.",
-    "c.challenge.eyebrow":"02 / Design Challenge","c.challenge.title":"Turning anxiety into navigable space",
-    "c.challenge.lead":"We translated repetition, self-doubt, and leaving a comfort zone into actions whose cost the player could see, choose, and carry.",
-    "c.challenge.body0":"The central question was simple but uncomfortable: if progress requires giving up part of yourself, do you still move forward? The game answers by making the character’s own body the material for every new route.",
-    "c.mechanic.eyebrow":"03 / Core Mechanic","c.mechanic.title":"The body is the line",
-    "c.mechanic.lead":"One line acts as body, life, road, and resource. The farther the player draws, the less of the character remains.",
-    "c.mechanic.body0":"The player draws a traversable platform, crosses the gap with a shortened body, then retrieves a key to restore the available line. Exploration, expenditure, recovery, and return become one visible resource loop.",
-    "c.mechanic.body1":"Rule, feedback, and metaphor speak the same language: moving forward leaves a cost on the character, while restoration creates a reason to continue.",
-    "demo.title":"Try it · Draw the line","demo.badge":"Interactive demo",
-    "demo.hint":"Hold and drag to draw a bridge across the gap (it costs body line), then press Go.",
-    "demo.go":"Go →","demo.reset":"R Reset","demo.meter":"Body line",
-    "demo.win":"Key collected! Your body line is restored ✦","demo.fall":"Not enough line… the little man fell. Draw again",
-    "demo.need":"Draw a line first",
-    "c.interaction.eyebrow":"04 / Interaction Design","c.interaction.title":"Every input clarifies a spatial relationship",
-    "c.interaction.lead":"Movement, drawing, interaction, and view switching help players understand how flat playable surfaces inhabit a three-dimensional room.",
-    "c.interaction.body0":"The controls are framed around player intent: movement and jumping confirm a landing, drawing converts a limited resource into a route, switching dimensions reveals spatial correspondence, and reset keeps experimentation recoverable.",
-    "c.interaction.body1":"Visual and audio cues must make each state change legible. Playtest observations around movement feel and collision snagging therefore became concrete prompts to revise control feedback and spatial boundaries.",
-    "ctrl.title":"CONTROLS","ctrl.move":"Move","ctrl.tab":"Enter / exit the 2D paper mode","ctrl.space":"Jump",
-    "ctrl.mouseK":"LMB","ctrl.mouse":"Draw lines (costs body resource)","ctrl.e":"Interact","ctrl.r":"Reset level",
-    "ctrl.note":"* The control sheet also exists in-game as a narrative prop (a receipt on the board), so players learn inputs through the story.",
-    "c.level.eyebrow":"05 / Level 01","c.level.title":"From the page to the door",
-    "c.level.lead":"The route moves through paper, a poster, a drawer, and a computer screen before the player repositions the room’s door to complete the rescue.",
-    "c.level.body0":"The level alternates between 2D traversal and 3D observation. Environmental cues point toward the next surface, while backtracking checks whether the player understands line management and the mapping between dimensions.",
-    "c.level.body1":"The door is both destination and spatial puzzle. Reframing the room brings a series of local actions together as one meaningful act of leaving.",
-    "loop.title":"GAME LOOP",
-    "loop.1":"Explore the 3D room; trigger three story objects","loop.2":"Guided to the desk; press Tab to enter 2D mode",
-    "loop.3":"Spend body line to clear stages; find hidden keys","loop.4":"Clear stages 1–3, claim key5, reach the wall poster",
-    "loop.5":"Lock fails: not enough line → backtrack to stock up","loop.6":"Door opens; the 3D creator walks out. Game complete",
-    "c.art.eyebrow":"06 / Art Direction","c.art.title":"Fragile paper, oppressive room",
-    "c.art.lead":"Hand-drawn lines, pixel animation, and worn paper preserve the figure’s delicacy, while the dim, cluttered room creates emotional and physical pressure.",
-    "c.art.body0":"My art-direction work made character state part of the image language: missing body line had to read immediately without losing the tactile imperfection of the paper world.",
-    "c.art.body1":"Character studies, keys, room props, enterable posters, and environmental light evolved together to support spatial readability and theme, rather than visual consistency alone.",
-    "gal.hint":"⌕ Click any image to enlarge",
-    "c.playtest.eyebrow":"07 / Playtest & Iteration","c.playtest.title":"Turning a novel premise into a legible experience",
-    "c.playtest.lead":"Playtesting exposed gaps in level completeness, audiovisual feedback, movement feel, and collision behavior, giving the team concrete evidence of where concept and experience diverged.",
-    "c.playtest.body0":"Players reported uneven movement and were observed catching on collision edges. The next step is to test whether control response and collision boundaries communicate intent clearly, then use that evidence to plan movement and collision iteration.",
-    "c.playtest.body1":"Observations around unclear routes, state changes, and immediate goals also point to future work on level guidance and audiovisual feedback. The evidence here supports a problem statement and planned response, not an unverified diagnosis.",
-    "c.contribution.eyebrow":"08 / My Contribution","c.contribution.title":"Aligning image, input, and story",
-    "c.contribution.lead":"I led art direction and interaction design; contributed to narrative, project management, and level design; and participated in overall game planning, keeping each discipline anchored to the body-as-path metaphor.",
-    "c.contribution.body0":"My lead work included defining the visual relationship between fragile paper and the dark room, directing art iterations, and translating movement, drawing, view switching, and state feedback into clear player intentions.",
-    "c.contribution.body1":"I contributed to narrative, production coordination, and level flow, and participated in overall game planning. Team implementation and final outcomes remain credited collectively rather than presented as solo work.",
-    "c.reflection.eyebrow":"09 / Reflection","c.reflection.title":"Making the rules as precise as the idea",
-    "c.reflection.lead":"A further iteration should define line expenditure, key recovery, and failure states more rigorously while strengthening player identity, route guidance, and audiovisual feedback.",
-    "c.reflection.body0":"Paper Man taught me that a compelling metaphor is only a starting point. Players understand it when rules, input, level structure, and imagery explain the same idea with equal clarity.",
-    "c.reflection.body1":"Working in a four-person team also shaped a cross-disciplinary method: connect theme, mechanic, interaction, and art through an experience goal, then let specific playtest problems sharpen the next decision.",
-    "evid.problem":"Problem","evid.observation":"Observation","evid.decision":"Decision","evid.change":"Change",
-    "ev.0.problem":"Movement response and collision boundaries did not consistently communicate player intent.",
-    "ev.0.observation":"Playtesting recorded uneven movement and players catching on collision edges.",
-    "ev.0.decision":"The next step is to test whether control response and collision boundaries communicate intent clearly before choosing specific adjustments.",
-    "ev.0.change":"Proposed next iteration: use that validation to plan changes to movement feedback and collision presentation; current evidence supports the plan only.",
-    "ev.1.problem":"Route, state-change, and immediate-goal readability remained incomplete alongside audiovisual feedback.",
-    "ev.1.observation":"Playtesting exposed unclear routes, state changes, and immediate goals, together with gaps in level completeness and audiovisual feedback.",
-    "ev.1.decision":"The next step is to validate whether level guidance and audiovisual state feedback clarify the route and current goal.",
-    "ev.1.change":"Proposed next iteration: use further validation to strengthen level guidance and audiovisual feedback; no outcome is claimed yet.",
-    "alt.artRoom":"Three-dimensional room that holds the playable 2D surfaces","alt.iterV4":"The fourth visual iteration of the game","alt.artKey":"Key pickup designed to restore the body line",
-    "alt.transition":"Doorway dialogue scene used to evaluate the 2D-to-3D transition","alt.levelFlow":"Hand-drawn red and blue route flow between a windmill, hill, and house",
-    "alt.artCompare":"Side-by-side textured render and gray-model comparison of the room","alt.artProps":"Gray-box room props including a wardrobe, desk, and noticeboard",
-    "alt.artPoster":"Environment art for an enterable poster surface","alt.artBlender":"Blender authoring workspace used to build and dress the room scene",
-    "alt.ptDrawing":"A player testing the core route-drawing mechanic at a laptop","alt.ptMovement":"Exhibition playtest observation of movement and control feedback",
-    "alt.ptCollision":"Team observing laptop play to assess controls and collision feedback","alt.ptAudio":"A player testing level audio and visual presentation completeness","alt.ptLevel":"Annotated blue level route used to check progression readability",
-    "alt.iterBoard3":"Third mechanic-iteration board — the cloud-to-waterfall level flow",
-    "footer.tagline":"Draw yourself a way out",
-    "footer.meta1":"Team of four · Jul 2026","footer.meta2":"Art & Interaction Lead","footer.video":"Intro film online · gameplay video coming soon",
-    "footer.note":"Copy and imagery from the project’s Figma boards and exhibition playtest records · Team outcomes credited collectively"
-  }
-};
-
-let LANG = localStorage.getItem('pm-lang') || 'en';
-function applyLang(){
-  const dict = COPY[LANG];
-  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const v = dict[el.dataset.i18n]; if (v) el.textContent = v;
-  });
-  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{
-    const v = dict[el.dataset.i18nAlt]; if (v) el.alt = v;
-  });
-  document.querySelectorAll('[data-i18n-title]').forEach(el=>{
-    const v = dict[el.dataset.i18nTitle]; if (v) el.title = v;
-  });
-  document.getElementById('langBtn').textContent = LANG === 'zh' ? 'English' : '中文';
-  document.title = LANG === 'zh' ? 'Paper Man 纸面小人 — 美术与交互设计案例'
-                                 : 'Paper Man — Art & Interaction Case Study';
-}
-function toggleLang(){ LANG = LANG === 'zh' ? 'en' : 'zh'; localStorage.setItem('pm-lang', LANG); applyLang(); }
-applyLang();
-
-gsap.registerPlugin(ScrollTrigger);
-
-/* hero title letter cascade: gradient PAPER + outlined MAN */
-(function(){
-  const t = document.getElementById('heroTitle');
-  [['PAPER','hword-solid'],['MAN','hword-line']].forEach(([word,cls],pi)=>{
-    const w = document.createElement('span');
-    w.className = cls;
-    word.split('').forEach(ch=>{
-      const s = document.createElement('span');
-      s.className = 'hletter'; s.textContent = ch;
-      w.appendChild(s);
-    });
-    t.appendChild(w);
-    if(pi === 0){
-      const sp = document.createElement('span');
-      sp.innerHTML = '&nbsp;&nbsp;';
-      t.appendChild(sp);
-    }
-  });
-  gsap.from('.hletter',{y:90,opacity:0,rotateX:-65,duration:1.05,stagger:.07,ease:'back.out(1.6)',delay:.35});
-})();
-
-/* reveals */
-document.querySelectorAll('.reveal').forEach((el,i)=>{
-  gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power2.out',
-    scrollTrigger:{trigger:el,start:'top 90%'},delay:(i%3)*0.05});
-});
-
-/* hero: ken burns drift + mouse parallax */
-gsap.to('#heroImg',{scale:1.09,duration:16,yoyo:true,repeat:-1,ease:'sine.inOut',transformOrigin:'center 40%'});
-document.getElementById('cover').addEventListener('mousemove',e=>{
-  const x=(e.clientX/innerWidth-.5)*14, y=(e.clientY/innerHeight-.5)*8;
-  gsap.to('#heroImg',{x:x,y:y,duration:1.2,ease:'power2.out'});
-});
-
-/* (figure parallax removed — it exposed dark gaps below images) */
-
-/* side dots scroll-spy */
-(function(){
-  const ids=['cover','project','challenge','mechanic','interaction','level','art','playtest','contribution','reflection'];
-  const box=document.getElementById('dots');
-  ids.forEach(id=>{
-    const a=document.createElement('a'); a.href='#'+id; a.dataset.sec=id; box.appendChild(a);
-  });
-  const links=box.querySelectorAll('a');
-  const spy=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(e.isIntersecting){
-        links.forEach(l=>l.classList.toggle('on', l.dataset.sec===e.target.id));
-      }
-    });
-  },{rootMargin:'-45% 0px -45% 0px'});
-  ids.forEach(id=>{const el=document.getElementById(id); if(el) spy.observe(el);});
-})();
-
-/* lightbox */
-const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
-document.querySelectorAll('.zoomable').forEach(f=>{
-  f.addEventListener('click',()=>{
-    const img=f.querySelector('img');
-    lbImg.src=img.src; lbImg.alt=img.alt;
-    lbCap.textContent=img.alt||'';
-    lb.classList.add('open');
-    gsap.fromTo(lbImg,{scale:.85,opacity:0},{scale:1,opacity:1,duration:.4,ease:'power3.out'});
-  });
-});
-lb.addEventListener('click',()=>lb.classList.remove('open'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
-
-/* video modal */
-const vb=document.getElementById('videobox'), vbVideo=document.getElementById('vbVideo');
-document.getElementById('videoBtn').addEventListener('click',()=>{
-  vb.classList.add('open');
-  gsap.fromTo(vbVideo,{scale:.9,opacity:0},{scale:1,opacity:1,duration:.45,ease:'power3.out'});
-  vbVideo.currentTime=0; vbVideo.play().catch(()=>{});
-});
-function closeVideo(){ vb.classList.remove('open'); vbVideo.pause(); }
-vb.addEventListener('click',e=>{ if(e.target===vb||e.target.id==='vbClose') closeVideo(); });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo();});
-
-/* ═══ playable mechanic demo: draw the line ═══ */
-(function(){
-  const cv=document.getElementById('demoCv'), ctx=cv.getContext('2d');
-  const W=900,H=340, GY=262;
-  const LEDGE_L={x0:40,x1:190}, LEDGE_R={x0:700,x1:860};
-  const KEY={x:790,y:225};
-  const MAXLEN=430;
-  let path=[], ink=1, drawing=false, state='idle', man={x:150,y:GY}, msg='', msgColor='#e0a458', anim=null, keyGot=false;
-
-  function seg(a,b){return Math.hypot(b[0]-a[0],b[1]-a[1]);}
-  function pathLen(){let s=0;for(let i=1;i<path.length;i++)s+=seg(path[i-1],path[i]);return s;}
-  function pointAt(d){
-    let acc=0;
-    for(let i=1;i<path.length;i++){
-      const l=seg(path[i-1],path[i]);
-      if(acc+l>=d){
-        const t=(d-acc)/l;
-        return [path[i-1][0]+(path[i][0]-path[i-1][0])*t, path[i-1][1]+(path[i][1]-path[i-1][1])*t];
-      }
-      acc+=l;
-    }
-    return path[path.length-1]||[man.x,man.y];
-  }
-  function toXY(e){
-    const r=cv.getBoundingClientRect();
-    const p=e.touches?e.touches[0]:e;
-    return [(p.clientX-r.left)*W/r.width, (p.clientY-r.top)*H/r.height];
-  }
-  function setMsg(k,c){msg=COPY[LANG][k]||k; msgColor=c||'#e0a458';}
-
-  function reset(){
-    path=[]; ink=1; state='idle'; man={x:150,y:GY}; msg=''; keyGot=false;
-    if(anim) cancelAnimationFrame(anim);
-  }
-
-  function start(e){
-    if(state==='walk') return;
-    reset();
-    drawing=true;
-    path=[[man.x,man.y-6]];
-    const p=toXY(e); path.push(p);
-    e.preventDefault();
-  }
-  function move(e){
-    if(!drawing) return;
-    const p=toXY(e);
-    const last=path[path.length-1];
-    const d=seg(last,p);
-    if(d<4) return;
-    if(pathLen()+d>MAXLEN){ drawing=false; setMsg('demo.fall','#c97b63'); return; }
-    path.push(p);
-    ink=Math.max(0,1-pathLen()/MAXLEN);
-    e.preventDefault();
-  }
-  function end(){ drawing=false; }
-
-  function go(){
-    if(state==='walk') return;
-    if(path.length<2){ setMsg('demo.need','#c97b63'); return; }
-    state='walk';
-    const total=pathLen(); let t=0;
-    const speed=2.6;
-    function step(){
-      t+=speed;
-      if(t<total){
-        const [x,y]=pointAt(t);
-        man.x=x; man.y=y+6;
-        anim=requestAnimationFrame(step);
-      }else{
-        const endP=path[path.length-1];
-        if(endP[0]>=LEDGE_R.x0-6 && Math.abs(endP[1]-GY)<46){
-          state='done'; keyGot=true;
-          gsap.to({v:ink},{v:1,duration:.8,onUpdate:function(){ink=this.targets()[0].v;}});
-          setMsg('demo.win','#8fc97f');
-        }else{
-          state='fall';
-          const fy=man.y;
-          gsap.to(man,{y:H+60,rotation:.8,duration:.9,ease:'power2.in',onComplete(){setMsg('demo.fall','#c97b63'); state='idle';}});
-        }
-      }
-    }
-    step();
-  }
-
-  function drawMan(x,y,t){
-    ctx.strokeStyle='#f0be78'; ctx.lineWidth=3.4; ctx.lineCap='round';
-    const bob=state==='walk'?Math.sin(t*.35)*3:0;
-    ctx.beginPath(); ctx.arc(x,y-26+bob*.3,8,0,7); ctx.stroke();          // head
-    ctx.beginPath(); ctx.moveTo(x,y-18+bob*.3); ctx.lineTo(x,y+2); ctx.stroke(); // torso
-    const sw=state==='walk'?Math.sin(t*.35)*6:3;
-    ctx.beginPath(); ctx.moveTo(x,y-12); ctx.lineTo(x-8,y-4+sw*.4); ctx.moveTo(x,y-12); ctx.lineTo(x+8,y-4-sw*.4); ctx.stroke(); // arms
-    ctx.beginPath(); ctx.moveTo(x,y+2); ctx.lineTo(x-7,y+16-sw); ctx.moveTo(x,y+2); ctx.lineTo(x+7,y+16+sw); ctx.stroke(); // legs
-  }
-
-  let tick=0;
-  function frame(){
-    tick++;
-    ctx.clearRect(0,0,W,H);
-    // dotted bg
-    ctx.fillStyle='rgba(224,164,88,.07)';
-    for(let gx=30;gx<W;gx+=46) for(let gy=26;gy<H;gy+=46){ ctx.fillRect(gx,gy,2,2); }
-    // ledges
-    ctx.fillStyle='#3d342a';
-    ctx.fillRect(LEDGE_L.x0,GY,LEDGE_L.x1-LEDGE_L.x0,12);
-    ctx.fillRect(LEDGE_R.x0,GY,LEDGE_R.x1-LEDGE_R.x0,12);
-    ctx.fillStyle='rgba(224,164,88,.5)';
-    ctx.fillRect(LEDGE_L.x0,GY,LEDGE_L.x1-LEDGE_L.x0,3);
-    ctx.fillRect(LEDGE_R.x0,GY,LEDGE_R.x1-LEDGE_R.x0,3);
-    // key
-    if(!keyGot){
-      const ky=KEY.y+Math.sin(tick*.06)*4;
-      ctx.strokeStyle='#e0a458'; ctx.lineWidth=3;
-      ctx.beginPath(); ctx.arc(KEY.x,ky,7,0,7); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(KEY.x+7,ky); ctx.lineTo(KEY.x+16,ky); ctx.moveTo(KEY.x+13,ky); ctx.lineTo(KEY.x+13,ky+5); ctx.stroke();
-    }
-    // drawn path
-    if(path.length>1){
-      ctx.strokeStyle='#e0a458'; ctx.lineWidth=4; ctx.lineCap='round'; ctx.lineJoin='round';
-      ctx.shadowColor='rgba(224,164,88,.55)'; ctx.shadowBlur=10;
-      ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
-      for(let i=1;i<path.length;i++) ctx.lineTo(path[i][0],path[i][1]);
-      ctx.stroke(); ctx.shadowBlur=0;
-    }
-    drawMan(man.x,man.y,tick);
-    // ink meter
-    ctx.fillStyle='rgba(255,255,255,.08)'; ctx.fillRect(20,16,200,10);
-    ctx.fillStyle=ink>.3?'#e0a458':'#c97b63'; ctx.fillRect(20,16,200*ink,10);
-    ctx.fillStyle='#998d7d'; ctx.font='12px "Noto Sans SC"';
-    ctx.fillText((COPY[LANG]['demo.meter']||'line')+' '+Math.round(ink*100)+'%', 230, 25);
-    // message
-    if(msg){ ctx.fillStyle=msgColor; ctx.font='bold 16px "Noto Sans SC"'; ctx.textAlign='center';
-      ctx.fillText(msg, W/2, 44); ctx.textAlign='left'; }
-    requestAnimationFrame(frame);
-  }
-  frame();
-
-  cv.addEventListener('pointerdown',start);
-  cv.addEventListener('pointermove',move);
-  addEventListener('pointerup',end);
-  document.getElementById('demoGo').addEventListener('click',go);
-  document.getElementById('demoReset').addEventListener('click',reset);
-  document.addEventListener('keydown',e=>{
-    if((e.key==='r'||e.key==='R') && document.getElementById('demoPanel').getBoundingClientRect().top < innerHeight
-       && document.getElementById('demoPanel').getBoundingClientRect().bottom > 0
-       && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) reset();
-  });
-})();
-
-/* ═══ background music toggle ═══ */
-(function(){
-  const bgm=document.getElementById('bgm'), btn=document.getElementById('bgmToggle');
-  const onIcon='<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>';
-  const offIcon='<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 3L9.91 5.09 12 7.18V3z"/>';
-  let userToggled=false;
-
-  function setPlaying(playing){
-    btn.classList.toggle('muted',!playing);
-    btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(playing?onIcon:offIcon)+'</svg>';
-    btn.setAttribute('aria-label',playing?'关闭背景音乐':'播放背景音乐');
-    btn.title=playing?'关闭背景音乐':'播放背景音乐';
-  }
-
-  function tryPlay(){ bgm.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false)); }
-
-  btn.addEventListener('click',()=>{
-    userToggled=true;
-    if(bgm.paused){ tryPlay(); } else { bgm.pause(); setPlaying(false); }
-  });
-
-  // attempt autoplay on load; browsers may block until a user gesture, so keep fallbacks
-  tryPlay();
-
-  // auto-start after first user gesture to work around browser autoplay policies
-  function autoStart(){ if(!userToggled) tryPlay(); }
-  document.addEventListener('click',autoStart,{once:true});
-  document.addEventListener('scroll',autoStart,{once:true});
-  document.addEventListener('keydown',autoStart,{once:true});
-
-  // retry when the user returns to the tab (some browsers allow autoplay after engagement)
-  document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden && !userToggled && bgm.paused) tryPlay();
-  });
-})();
-</script>
+<script type="module" src="src/main.js"></script>
 </body>
 </html>

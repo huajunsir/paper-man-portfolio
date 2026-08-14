@@ -1,0 +1,523 @@
+
+
+##########################################################################################
+### SECTION Cover  id=25:4
+##########################################################################################
+
+----- [25:6]   Paper Man -----
+Paper Man
+
+----- [25:7]   Game Summary : A 2D figure confined on a sheet of paper cons -----
+Game Summary : 
+A 2D figure confined on a sheet of paper consumes its own lines to traverse the entire room through level challenges, in order to redeem its creator — a failed game developer living in three-dimensional space.
+
+----- [25:8]   # #Game Pillar #Game Pillar -----
+#
+#Game Pillar
+#Game Pillar
+
+----- [25:9]   Production Date: 2026.7. Team Member As Game Designer / Arti -----
+Production Date: 2026.7.
+Team Member 
+As Game Designer / Artist 
+Video Link:
+
+
+##########################################################################################
+### SECTION Cover  id=25:12
+##########################################################################################
+
+----- [25:14]   Paper Man -----
+Paper Man
+
+----- [25:15]   Game Summary : 一个纸面上的2D小人，通过消耗自身线条，闯关穿越整座房间来救赎创造出他的那个三维下失败的游 -----
+Game Summary : 
+一个纸面上的2D小人，通过消耗自身线条，闯关穿越整座房间来救赎创造出他的那个三维下失败的游戏制作者
+
+----- [25:16]   # #Game Pillar #Game Pillar -----
+#
+#Game Pillar
+#Game Pillar
+
+----- [25:17]   Production Date: 2026.7. Team Member As Game Designer / Arti -----
+Production Date: 2026.7.
+Team Member 
+As Game Designer / Artist 
+Video Link:
+
+
+##########################################################################################
+### SECTION Settings  id=25:20
+##########################################################################################
+
+----- [25:23]     Inspiration -----
+Inspiration
+
+----- [25:24]     Discussions surrounding workplace anxiety, self-actualizatio -----
+Discussions surrounding workplace anxiety, self-actualization and life choices reflect people’s universal desire to break out of their comfort zones and rediscover life direction, which serves as the creative inspiration for Paper Man.
+
+----- [25:27]   Research -----
+Research
+
+
+----- [25:28]   As work pressure grows in contemporary society, numerous peo -----
+As work pressure grows in contemporary society, numerous people with aspirations are confined by monotonous, steady lives, slipping into self-doubt and fixed thinking patterns.
+
+----- [25:33]     Reference -----
+Reference
+
+----- [25:34]     The Pedestrian Line Rider Super Mario Bros -----
+The Pedestrian
+Line Rider
+Super Mario Bros
+
+----- [25:38]       Mechanics Description -----
+Mechanics Description
+
+----- [25:39]       Players can press Tab to switch to the interface for control -----
+Players can press Tab to switch to the interface for controlling a 2D stick figure. By consuming their line resources, players are able to draw jump platforms, which can be combined with the pre-existing platforms on the paper to advance and clear levels. Each stage contains a hidden key. Collecting the key extends the available line resource, allowing players to draw more platforms. Moreover, players can only proceed to the next level after obtaining the key. During gameplay, the stick figure cannot move outside the paper boundary. Players need to balance their line resources and plan the length of their routes to complete levels.
+
+----- [25:43]       Game Loop -----
+Game Loop
+
+----- [25:44]     Players enter the game—Press Tab directly to enter the 2D ch -----
+Players enter the game—Press Tab directly to enter the 2D character control mode / Explore the map and trigger a storyline involving three objects to guide players to the computer desk to control the 2D character—Players read the key mapping and function operation prompts on the receipt on the display board—Players consume body line resources to clear levels and obtain keys and line length resources—Complete Level 1, 2 and 3—Obtain key5h, close the cabinet door and move forward—After reaching the picture, open the cabinet door again—The player is teleported to the poster on the wall—Head to unlock the lock—Unlocking fails—Return to previous levels to acquire more line length resources—Come back beside Lock A again—Successfully reach the latch—Open the door—The 3D character walks out—Game victory
+
+----- [25:48]       Player Input -----
+Player Input
+
+----- [25:49]     W A S D Movement Tab Enter 2D character control mode Space J -----
+W A S D             Movement
+Tab                    Enter 2D character
+                          control mode
+Space               Jump
+R                        Reset Level
+Mouse-1            Draw Lines
+E                        Interact
+
+
+##########################################################################################
+### SECTION Settings  id=25:53
+##########################################################################################
+
+----- [25:56]     Inspiration -----
+Inspiration
+
+----- [25:57]     围绕职场焦虑、自我实现和人生选择的讨论，也反映出人们渴望突破舒适圈、重新寻找生活方向的共同需求，这成为《Paper ma -----
+围绕职场焦虑、自我实现和人生选择的讨论，也反映出人们渴望突破舒适圈、重新寻找生活方向的共同需求，这成为《Paper man》的创作灵感。
+
+
+----- [25:60]     Research -----
+Research
+
+
+----- [25:61]     当今社会工作压力不断增加，许多心怀理想的人被稳定却重复的生活束缚，逐渐陷入自我怀疑与固有思维。 -----
+当今社会工作压力不断增加，许多心怀理想的人被稳定却重复的生活束缚，逐渐陷入自我怀疑与固有思维。
+
+----- [25:66]     Reference -----
+Reference
+
+----- [25:67]     The Pedestrian Line Rider Super Mario Bros -----
+The Pedestrian
+Line Rider
+Super Mario Bros
+
+----- [25:71]       Mechanics Description -----
+Mechanics Description
+
+----- [25:72]       玩家可以选择tab进入操控2D火柴人页面，通过消耗自身线条资源绘制p跳跃平台，与纸面上原有的平台关卡相结合前进通关，每一 -----
+玩家可以选择tab进入操控2D火柴人页面，通过消耗自身线条资源绘制p跳跃平台，与纸面上原有的平台关卡相结合前进通关，每一回合关卡都设有一隐藏钥匙，获取钥匙可增加自身线条长度资源，以达到绘制更多的平台，且只有获取钥匙后方可进入下一关卡，游戏过程中小人无法离开纸面去以外的地方，玩家需要平衡自身线条资源与通关路径长度的规划。
+
+----- [25:76]       Game Loop -----
+Game Loop
+
+----- [25:77]     玩家进入游戏——直接tab进入2D小人操控模式/游览地图触发三件物体剧情引导玩家前往电脑桌前操控2D小人——玩家阅读展板 -----
+玩家进入游戏——直接tab进入2D小人操控模式/游览地图触发三件物体剧情引导玩家前往电脑桌前操控2D小人——玩家阅读展板上小票内键位及功能操作提示——玩家消耗身体线条资源闯关获得钥匙及线条长度资源——通过1、2、3关——获得key5h关闭柜门后前进——抵达图片后再打开柜门——玩家位移至墙上海报——前往开锁——无法开锁——回退以往关卡获取线条长度资源——再次回到门锁a旁——成功抵达锁扣处——开门——3D角色成功走出——游戏成功
+
+----- [25:81]       Player Input -----
+Player Input
+
+----- [25:82]     W A S D 方向 tab 进入操控2D小人模式 Space 跳 R 重置关卡 mouse-1 画线条 E 互动 -----
+W A S D   方向
+tab           进入操控2D小人模式
+Space      跳
+R              重置关卡
+mouse-1  画线条
+E               互动
+
+
+##########################################################################################
+### SECTION Game Development Iteration  id=25:86
+##########################################################################################
+
+----- [25:98]   玩家通过云朵图6来到素描线稿图7，需要翻越素描线稿的斜坡和山，在几何体背后找到key4，随后t通过画线抵达图右上角的平台 -----
+玩家通过云朵图6来到素描线稿图7，需要翻越素描线稿的斜坡和山，在几何体背后找到key4，随后t通过画线抵达图右上角的平台，进入图8“line rider”过度图，在下方曲线图中跳跃绘制平台，前往位于衣柜上垂下来的图纸，图9。玩家需顺着图纸一路向下抵达“瀑布”的最底端。
+
+----- [25:108]   玩家通过图9瀑布过渡图抵达图 10后，将通过画线及关卡原有平台，跳跃前往图中木箱找到key5。图11位于半开的衣柜门上， -----
+玩家通过图9瀑布过渡图抵达图 10后，将通过画线及关卡原有平台，跳跃前往图中木箱找到key5。图11位于半开的衣柜门上，无法直接到达，玩家获取key5后可在当前柜门选择关闭对面柜门，图10与图11即可交汇。玩家前往图11后需再次选择打开柜门，柜门完整打开后图11与墙面上的图12相重合，2D小人将被“粘贴”至图12中。此时玩家需要前往右下角的门锁开门，但会发现自身线条资源并不足以支撑前往门锁。所以玩家需要重返以前所有地图，二次获得线条资源后再次抵达，即有足够长度线条资源可以支撑打开门锁。门锁打开，2D小人帮助3D游戏失败者走出房间前往光明的世界，游戏成功。
+
+----- [25:110]   新奇探索（观察场景）——压抑疑惑（研究小人基础操作）——明朗（认识础操作及玩法）——有趣（闯关中操作逐渐熟练）——深思（ -----
+新奇探索（观察场景）——压抑疑惑（研究小人基础操作）——明朗（认识础操作及玩法）——有趣（闯关中操作逐渐熟练）——深思（通关后理解游戏传达含义）
+
+----- [25:111]   Emotion Flow / Level Pace -----
+Emotion Flow / Level Pace
+
+
+##########################################################################################
+### SECTION Game Development Iteration  id=25:112
+##########################################################################################
+
+----- [25:134]   Emotion Flow / Level Pace -----
+Emotion Flow / Level Pace
+
+----- [25:135]   Curious Exploration (Scene observation) — Dismay & Confusion -----
+Curious Exploration (Scene observation) — Dismay & Confusion (Learning stick figure basics) — Enlightenment (Mastering core operations) — Fun (Improving skill during level progression) — Contemplation (Comprehending the game’s theme after finishing)
+
+----- [25:136]   After players read the blue receipt-shaped Game Control Guid -----
+After players read the blue receipt-shaped Game Control Guide on the right side of the exhibition board, they start from Scene 1. Players draw lines to seek the exit and collect the yellow star-shaped key within the scene. Afterwards, they return to the mountain path and jump toward the poster in Scene 2. Players draw a route leading to Scene 3 across the boundary between the two papers. After obtaining key2 on the second layer of Scene 3, draw lines to head back to the first layer, then climb over the wall’s line to reach Scene 4 inside the computer.
+
+----- [25:137]   Players travel from the transitional Scene 4 inside the comp -----
+Players travel from the transitional Scene 4 inside the computer to Scene 5, the turning layer placed in the corner — Draw lines to navigate the path and discover hidden key3 among the clouds — Proceed to Scene 6 and clear the level via line drawing and platform jumping
+
+----- [25:138]   Players travel through Scene 6 (cloud illustration) to reach -----
+Players travel through Scene 6 (cloud illustration) to reach Scene 7 (sketch line art) — They need to climb over slopes and mountains in the sketch, and locate key4 behind geometric shapes — Afterwards, draw lines to reach the platform in the upper right corner of the scene and enter Scene 8, the transitional Line Rider stage — Jump and draw platforms within the curved graph below to head toward the paper hanging down from the wardrobe, Scene 9 — Players follow the paper all the way down to the very bottom of the "waterfall".
+
+----- [25:139]   Players reach Scene 10 via Scene 9, the waterfall transition -----
+Players reach Scene 10 via Scene 9, the waterfall transition — Draw lines and use existing platforms to jump to the crate and collect key5 — Scene 11 lies on the half-open wardrobe door and is initially inaccessible. After obtaining key5, close the opposing cabinet door to link Scene 10 and Scene 11 — Enter Scene 11 and reopen the door. When fully extended, Scene 11 overlaps with wall-mounted Scene 12, and the 2D stick figure is "pasted" into Scene 12 — Players travel to the bottom-right lock but lack enough line resources to arrive — Revisit earlier areas to collect extra line resources, then return with sufficient length to reach the lock — The lock opens. The 2D stick figure leads the defeated 3D developer out of the room into a bright world, completing the game.
+
+
+##########################################################################################
+### SECTION Game Mechanics  id=25:144
+##########################################################################################
+
+----- [25:148]       Game Flow 流程图 -----
+Game Flow
+流程图
+
+----- [25:155]       Narrative Setting -----
+Narrative Setting
+
+----- [25:159]       Goals Hierarchy -----
+Goals Hierarchy
+
+----- [25:160]       Goals Hierarchy -----
+Goals Hierarchy
+
+----- [25:166]       Character Setting -----
+Character Setting
+
+----- [25:170]       Camera Control -----
+Camera Control
+
+----- [25:171]   Born from a defeated 3D game developer, the 2D stick figure  -----
+Born from a defeated 3D game developer, the 2D stick figure sets out to save its maker. It chooses to expend its own lines, striving to lead the creator out of the "room".
+
+----- [25:172]   A defeated game developer dwells inside his dim, cramped roo -----
+A defeated game developer dwells inside his dim, cramped room named "The Comfort Zone". He finally realizes he must escape his predicament, yet inner restraints prevent him from truly stepping outside. The room embodies both his tangible struggles in life and a spiritual cage trapping his mind.
+
+The 2D stick figure he created, born within this "cage", strives to help its maker break free from the room. It must journey all the way from its birthplace toward the door lock, paying the price by burning its own line resources to move forward. More than merely a character drawn by the creator, the stick figure serves as his spiritual avatar. On this journey, breakthroughs can only be achieved through willingness to make sacrifices.
+
+----- [25:173]   Players explore the room in first-person 3D view. Press Tab  -----
+Players explore the room in first-person 3D view. Press Tab to take control of the 2D stick figure, switching to a third-person perspective that observes the character. The camera stays parallel to all 2D poster surfaces and moves and rotates in sync with the stick figure.
+
+----- [25:174]   Short-term: Finish single-scene jumping levels to realize ba -----
+Short-term: Finish single-scene jumping levels to realize basic controls and art presentation.
+
+Mid-term: Construct the 3D room environment, connect internal levels and polish core gameplay.
+
+Long-term: Create more varied scenes including streets and art galleries, linking them to the starting room. Extend the story of the 2D stick figure guiding the 3D creator to explore diverse worlds.
+
+----- [25:175]   Whenever the 2D stick figure travels and expends its lines,  -----
+Whenever the 2D stick figure travels and expends its lines, its form alters; segments of its body fade away little by little.
+
+
+##########################################################################################
+### SECTION Game Mechanics  id=25:178
+##########################################################################################
+
+----- [25:182]       Game Flow 流程图 -----
+Game Flow
+流程图
+
+----- [25:189]       Narrative Setting -----
+Narrative Setting
+
+----- [25:193]       Goals Hierarchy -----
+Goals Hierarchy
+
+----- [25:194]       Goals Hierarchy -----
+Goals Hierarchy
+
+----- [25:200]       Character Setting -----
+Character Setting
+
+----- [25:204]       Camera Control -----
+Camera Control
+
+----- [25:205]   由这个3D游戏失败者创造出来的2D小人，企图拯救ta的创造者，决定消耗自身的线条来帮助他走出“房间” -----
+由这个3D游戏失败者创造出来的2D小人，企图拯救ta的创造者，决定消耗自身的线条来帮助他走出“房间”
+
+----- [25:206]   一个失败的游戏制作者待在自己名为“舒适圈”的阴暗逼仄房间内，他终于意识到自己应该离开当前困境，却发现由于内心的限制，他无 -----
+一个失败的游戏制作者待在自己名为“舒适圈”的阴暗逼仄房间内，他终于意识到自己应该离开当前困境，却发现由于内心的限制，他无法真正“离开”这座房间，房间即是他物理意义下的当前生活困境，也是他精神上的囚笼。而一个由他创造的，诞生在这座”囚笼“内的2D小人，企图帮助ta的主人成功离开这间房间，他需要从自己诞生地一路追逐，抵达门锁，代价是燃烧自身的线条资源才可以前进。线条小人不仅是这个作者笔下的角色，也是他的精神象征，在前进的路上，只有愿意取舍，方可突破。
+
+----- [25:207]   3D下第一视角可游览场景房间，tab切换操控2D小人后转为观察2D小人的第三视角，摄像机平行于所有2D海报纸面，与小人同 -----
+3D下第一视角可游览场景房间，tab切换操控2D小人后转为观察2D小人的第三视角，摄像机平行于所有2D海报纸面，与小人同步移动旋转。
+
+----- [25:208]   短期：完成小的单一场景跳跃关卡，确保基础操作技术及美术场景的呈现 中期：构建一个房间内的3D场景及背景，完成场景内多个小 -----
+短期：完成小的单一场景跳跃关卡，确保基础操作技术及美术场景的呈现
+
+中期：构建一个房间内的3D场景及背景，完成场景内多个小关卡的串联及游戏方式
+
+长期：计划构建更多场景，将初始房间场景与多个多样化场景相串联，如街道，美术博物馆等，拓展2D小人带领3D创作者探索多元世界。
+
+----- [25:209]   2D小人在行走消耗自身线条时，外观发生变化，他的身体部位逐渐减少 -----
+2D小人在行走消耗自身线条时，外观发生变化，他的身体部位逐渐减少
+
+
+##########################################################################################
+### SECTION Level 01 Design  id=25:216
+##########################################################################################
+
+----- [25:227]   Art Production -----
+Art Production
+
+----- [25:228]   3D Scene Sketching & Blockout -----
+3D Scene Sketching & Blockout
+
+----- [25:229]   2D Texturing & Level Design -----
+2D Texturing & Level Design
+
+----- [25:230]   Sketching -----
+Sketching
+
+----- [25:231]   Asset preparation -----
+Asset preparation
+
+----- [25:232]   Scene construction process -----
+Scene construction process
+
+----- [25:233]   Level Design & Texture Sketches -----
+Level Design & Texture Sketches
+
+----- [25:234]   Partial Game Texture Showcase -----
+Partial Game Texture Showcase
+
+----- [25:235]   Texture and 3D Scene Integration & Level Layout Showcase -----
+Texture and 3D Scene Integration & Level Layout Showcase
+
+
+##########################################################################################
+### SECTION Level 01 Design  id=25:266
+##########################################################################################
+
+----- [25:277]   Art Production -----
+Art Production
+
+----- [25:278]   3D Scene Sketching & Blockout -----
+3D Scene Sketching & Blockout
+
+----- [25:279]   2D Texturing & Level Design -----
+2D Texturing & Level Design
+
+----- [25:280]   Sketching -----
+Sketching
+
+----- [25:281]   Asset preparation -----
+Asset preparation
+
+----- [25:282]   Scene construction process -----
+Scene construction process
+
+----- [25:283]   Level Design & Texture Sketches -----
+Level Design & Texture Sketches
+
+----- [25:284]   Partial Game Texture Showcase -----
+Partial Game Texture Showcase
+
+----- [25:285]   Texture and 3D Scene Integration & Level Layout Showcase -----
+Texture and 3D Scene Integration & Level Layout Showcase
+
+
+##########################################################################################
+### SECTION Art Creation Display  id=25:324
+##########################################################################################
+
+----- [25:334]     Creation Process Documentation -----
+Creation Process Documentation
+
+----- [25:337]   设计了阴暗逼仄的房间，工作室与住所等生活场景均在一起，杂乱且无窗的房间及昏暗破旧的灯光和设施，以丰富三维“游戏创作失败者 -----
+设计了阴暗逼仄的房间，工作室与住所等生活场景均在一起，杂乱且无窗的房间及昏暗破旧的灯光和设施，以丰富三维“游戏创作失败者”的形象，墙上各类游戏海报反应角色的喜好及热爱和现状，糟糕的置景意在引发玩家“逃离”的想法，与操控2D小人闯关出门相应和。
+
+----- [25:338]   场景内放置了多个与“线”类相关的游戏及动漫海报，如“line rider”“stone free”，暗示消耗2D小人身体 -----
+场景内放置了多个与“线”类相关的游戏及动漫海报，如“line rider”“stone free”，暗示消耗2D小人身体资源以前进的游戏玩法。设计了 多个像素画场景，借鉴了马里奥中最经典的2D像素风平台跳跃类游戏玩法。局内关卡也多用线稿化或像素画展示。
+
+----- [25:339]   Design Concept -----
+Design Concept
+
+----- [25:341]   Milestone -----
+Milestone
+
+----- [25:342]   7.17 . 头脑风暴后确立游戏整体风格及核心玩法 7.18. 丰富拓展背景及游戏整体基调，核定主要美术风格及角色设定， -----
+7.17 .  头脑风暴后确立游戏整体风格及核心玩法
+7.18.   丰富拓展背景及游戏整体基调，核定主要美术风格及角色设定，整体场景建模及资产准备完毕
+7.20.   白模场景搭建完毕
+7.21.    场景材质制作完毕，转入unity中协助技术进行进一步程序开发
+7.22.    优化调整2D美术中关卡设计，落定最终关卡的视觉呈现及玩法
+7.23.   完成场景音乐音效创作和收集，游戏局内音效反映落地
+
+----- [25:351]       Guidance Design -----
+Guidance Design
+
+----- [25:354]   Description of Level Design -----
+Description of
+Level Design
+
+----- [25:355]   不同颜色线条代表原设计中规划玩家闯关动向的不同路径方案，红线代表设计碰撞体“地面可踩”部位，加设了钥匙位置，以及规划了获 -----
+不同颜色线条代表原设计中规划玩家闯关动向的不同路径方案，红线代表设计碰撞体“地面可踩”部位，加设了钥匙位置，以及规划了获取钥匙后完整的通关路径
+引导处设计了游戏开始视角固定，以吸引玩家注意力，将核心关卡放置与视觉中心处，在核心最显眼位置放置了“小票”样的操作键位指南，场景内多海报设计，因此将有效闯关海报风格化为线稿模式，与普通美术场景做明显引导区分
+
+----- [25:356]   模型工作流程展示 -----
+模型工作流程展示
+
+
+##########################################################################################
+### SECTION Art Creation Display  id=25:357
+##########################################################################################
+
+----- [25:367]     Creation Process Documentation -----
+Creation Process Documentation
+
+----- [25:370]   The scene features a dim, cramped room that combines a livin -----
+The scene features a dim, cramped room that combines a living space and a workspace. The windowless, cluttered interior, along with dim lighting and worn facilities, fully shapes the three-dimensional character’s identity as a failed game creator. Various game posters on the wall reflect his passion and persistent love for game development, contrasting sharply with his stagnant, defeated reality. The oppressive environment is intentionally designed to evoke a strong desire for escape, echoing the core gameplay of guiding the 2D figure to break out of the confined space.
+
+----- [25:371]   Multiple line-themed game and anime posters, including Line  -----
+Multiple line-themed game and anime posters, including Line Rider and Stone Free, are placed within the scene. These details subtly hint at the core gameplay mechanic, where the 2D figure consumes its own physical resources to move forward.The project adopts classic 2D pixel platformer gameplay inspired by the Super Mario series, with a series of original pixel scene designs created for the level. The in-game levels are uniformly presented through line art and pixel visual styles, unifying the overall artistic tone of the entire game.
+
+----- [25:372]   Design Concept -----
+Design Concept
+
+----- [25:374]   Milestone -----
+Milestone
+
+----- [25:375]   July 17: Established the overall art style and core gameplay -----
+July 17: Established the overall art style and core gameplay through brainstorming.
+July 18: Expanded the game background and tonal atmosphere, finalized the primary art style and character settings, and completed preliminary scene modeling and asset preparation.
+July 20: Finished white-box scene layout and construction.
+July 21: Completed scene material production, and imported assets into Unity to assist with technical development.
+July 22: Optimized and revised 2D level design, confirming the final visual presentation and formal gameplay rules.
+July 23: Collected and produced background music and in-game sound effects, completing the final audio implementation within the scene.
+
+----- [25:384]       Guidance Design -----
+Guidance Design
+
+----- [25:387]   Description of Level Design -----
+Description of
+Level Design
+
+----- [25:388]   Different colored lines mark alternative player traversal ro -----
+Different colored lines mark alternative player traversal routes planned in the original level design. The red lines define walkable collision areas on the ground, marking the key spawn position and outlining the complete clear route after obtaining the key.
+
+The opening camera perspective is fixed at the game start to focus player attention, placing the core level area at the visual center. A receipt-style control guide is positioned in the most prominent visual spot for intuitive operation reference. Considering the large number of posters in the environment, valid gameplay-related posters are stylized with line art rendering, creating a clear visual distinction from ordinary scene decorations to guide player judgment.
+
+----- [25:389]   Model Workflow Showcase -----
+Model Workflow Showcase
+
+
+##########################################################################################
+### SECTION Playtest & Feedback, Future Plan  id=25:390
+##########################################################################################
+
+----- [25:397]     Playtest Photo 测试照片 -----
+Playtest Photo
+测试照片
+
+----- [25:399]   Feedback:游戏玩法较为新颖，但关卡完整度欠缺 Update:完善了关卡完整度及音效、视觉表现 -----
+Feedback:游戏玩法较为新颖，但关卡完整度欠缺
+Update:完善了关卡完整度及音效、视觉表现
+
+
+----- [25:400]   Feedback:游戏完整度仍需提升，2D小人的视觉展示换用2D平面模式比3D火柴人视效更好 Update:将场景内所有 -----
+Feedback:游戏完整度仍需提升，2D小人的视觉展示换用2D平面模式比3D火柴人视效更好
+ Update:将场景内所有有弯曲度的关卡海报美术形式转为平面，便于攻克2D投影技术难题，将小人形象换为2Ds视觉效果
+
+
+----- [25:407]   Feedback:关卡引导性欠缺，场景视觉操作及核心玩法引导性弱 Update:改变了主关卡的视觉呈现形式，将所有需经过 -----
+Feedback:关卡引导性欠缺，场景视觉操作及核心玩法引导性弱
+Update:改变了主关卡的视觉呈现形式，将所有需经过的关卡改为风格化线稿效果呈现
+
+
+----- [25:408]   Feedback:目前角色操作的流畅度和反馈感仍有提升空间，部分 操作可能让玩家感到不够顺手 Update:优化场景内物 -----
+Feedback:目前角色操作的流畅度和反馈感仍有提升空间，部分        操作可能让玩家感到不够顺手
+Update:优化场景内物体“卡脚”逻辑，角色移动、跳跃与交互的手感
+
+
+----- [25:409]   Playtesting feedbacks&Updates -----
+Playtesting feedbacks&Updates
+
+----- [25:410]   Project Screenshots -----
+Project Screenshots
+
+----- [25:413]   材质项目管理展示 -----
+材质项目管理展示
+
+----- [25:414]   资产项目管理展示 -----
+资产项目管理展示
+
+----- [25:415]   贴图UV项目管理展示 -----
+贴图UV项目管理展示
+
+----- [25:416]   工程文件项目内容管理展示 -----
+工程文件项目内容管理展示
+
+
+##########################################################################################
+### SECTION Playtest & Feedback, Future Plan  id=25:417
+##########################################################################################
+
+----- [25:424]     Playtest Photo 测试照片 -----
+Playtest Photo
+测试照片
+
+----- [25:426]   Feedback: The gameplay features innovative mechanics, yet th -----
+Feedback: The gameplay features innovative mechanics, yet the overall level completeness is lacking.
+Update: Polished and enriched level content, as well as optimized in-game sound effects and visual performance to improve overall level completion quality.
+
+----- [25:427]   Feedback: The game needs further polish. A flat 2D visual fo -----
+Feedback: The game needs further polish. A flat 2D visual for the character works better than the 3D stick-figure version.
+Update: Curved level posters were converted to flat planes to simplify 2D projection challenges. The character was reworked into a 2D visual style.
+
+----- [25:434]   Feedback: The level guidance is insufficient, with weak visu -----
+Feedback: The level guidance is insufficient, with weak visual cues for scene interaction and core gameplay.
+Update: Revised the visual presentation of primary levels. All playable levels are rendered in stylized line art.
+
+----- [25:435]   Feedback: Character movement lacks smoothness and feedback;  -----
+Feedback: Character movement lacks smoothness and feedback; certain controls feel awkward.
+Update: Resolved collision sticking issues and refined movement, jump and interaction feel.
+
+----- [25:436]   Playtesting feedbacks&Updates -----
+Playtesting feedbacks&Updates
+
+----- [25:437]   Project Screenshots -----
+Project Screenshots
+
+----- [25:440]   Material Management Showcase -----
+Material Management Showcase
+
+----- [25:441]   Texture & UV Management Showcase -----
+Texture & UV Management Showcase
+
+----- [25:442]   Project File Management Showcase -----
+Project File Management Showcase
+
+
+### ANNOTATION 23:206
+Step 02. 
+将整理的信息按下方页面顺序，整理到对应页面的右侧空白处
+
+
+### ANNOTATION 25:142
+玩家阅读z展板上右侧蓝色小票状“游戏操作键位指南”后，由图1出发，通过为自己画线寻找出口获得图中黄色星key，而后回到山路上跳跃前往图2海报，绘制路线从两纸交界处通往图3，在图3第二层获取key2后画线回到第一层，翻过墙面的线前往电脑中的图4。
+
+
+### ANNOTATION 25:143
+玩家通过电脑中图4过度层前往摆放在墙角的图5转折层，画线寻找路径后于云朵中找到藏匿着的key3，前往图6，通过画线及平台跳跃通关。

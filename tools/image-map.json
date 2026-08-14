@@ -1,0 +1,63 @@
+{
+  "settings": [
+    {"hash": "26a9477d", "name": "ref-pedestrian"},
+    {"hash": "87ee3a0f", "name": "ref-linerider"},
+    {"hash": "cfb053d6", "name": "ref-mario"},
+    {"hash": "1fbab245", "name": "receipt", "maxw": 1000}
+  ],
+  "iteration": [
+    {"hash": "71a7207e", "name": "scene-windmill"},
+    {"hash": "f5d55fc8", "name": "scene-mountain"},
+    {"hash": "357c7f78", "name": "scene-wall"},
+    {"hash": "f32cde03", "name": "scene-routes"},
+    {"hash": "19c7077d", "name": "scene-desk"},
+    {"hash": "262dcedb", "name": "scene-door"},
+    {"hash": "05f3663b", "name": "scene-wardrobe"},
+    {"hash": "b779be0f", "name": "scene-mirror"},
+    {"hash": "68182fe8", "name": "scene-corner"},
+    {"hash": "afe5310c", "name": "scene-subtitle"}
+  ],
+  "mechanics": [
+    {"hash": "656f386e", "name": "char-sketch"},
+    {"hash": "831b403f", "name": "char-sketch-2", "bg": [246, 242, 234]},
+    {"hash": "2ee966c1", "name": "flowchart", "maxw": 520, "bg": [246, 242, 234]},
+    {"hash": "a761d370", "name": "metrics", "maxw": 1000},
+    {"hash": "3b92936c", "name": "narrative-fail"}
+  ],
+  "level": [
+    {"hash": "686dd772", "name": "sketch-room", "maxw": 900},
+    {"hash": "7702a506", "name": "sketch-perspective", "maxw": 900},
+    {"hash": "75000caf", "name": "sketch-windmill"},
+    {"hash": "9f12d79f", "name": "sketch-figure", "maxw": 900},
+    {"hash": "f0ecb4e4", "name": "sketch-routes", "maxw": 900},
+    {"hash": "e0971938", "name": "blockout-render"},
+    {"hash": "2481bf1d", "name": "blockout-blender"},
+    {"hash": "c409d309", "name": "texture-blender"},
+    {"hash": "c3ba9317", "name": "topdown-textured"},
+    {"hash": "1cd4b48a", "name": "topdown-gray"},
+    {"hash": "756642b6", "name": "texture-flats"},
+    {"hash": "7b7d82bb", "name": "texture-windmill"},
+    {"hash": "f43c2e55", "name": "unity-papers"},
+    {"hash": "85999341", "name": "unity-room"}
+  ],
+  "art": [
+    {"hash": "4c96b7c0", "name": "room-wide"},
+    {"hash": "2cfca1bb", "name": "room-posters"},
+    {"hash": "b642cd2e", "name": "room-desk"},
+    {"hash": "1ffd5df9", "name": "room-bright"},
+    {"hash": "5e3ff977", "name": "room-dim"},
+    {"hash": "2b1c04b3", "name": "room-gray"},
+    {"hash": "4fa92312", "name": "guidance-arrows"},
+    {"hash": "b1647c51", "name": "process-blender"}
+  ],
+  "playtest": [
+    {"hash": "286faf2e", "name": "photo-laptop"},
+    {"hash": "03f1dec6", "name": "photo-player"},
+    {"hash": "96756a09", "name": "photo-exhibition"},
+    {"hash": "8d2f169b", "name": "photo-crowd"},
+    {"hash": "18f83e11", "name": "mgmt-assets"},
+    {"hash": "97668eb1", "name": "mgmt-files"},
+    {"hash": "b5aedf8d", "name": "mgmt-uv", "maxw": 622},
+    {"hash": "a9ccccf7", "name": "mgmt-grid"}
+  ]
+}

@@ -1,0 +1,781 @@
+
+====================================================================================================
+## CHILD 0: Cover  id=23:2 visible=True
+[FRAME] Cover  4000x2000 @(1412,3557)
+  [TEXT] Title Title Title  1547x211 @(114,1085)  TXT="Title Title Title"
+  [TEXT] Game Summary : Game Summary Game Summary Game Su  2061x491 @(1838,1442)  TXT="Game Summary :  / Game Summary  Game Summary  Game Summary  Game Summary  Game Summary  Game Summary  Game Sum…"
+  [TEXT] #Game Pillar #Game Pillar #Game Pillar  591x223 @(3269,1085)  TXT="#Game Pillar / #Game Pillar / #Game Pillar"
+  [TEXT] Production Date: 2025.11 Team Member / Solo Proj  1689x335 @(114,1434)  TXT="Production Date: 2025.11 / Team Member / Solo Project / As Game Designer / Artist / Programmer / Video Link:"
+  [FRAME] Group 1  185x175 @(2994,81)
+    [ROUNDED_RECTANGLE] Rectangle 1  185x175 @(0,0)
+    [TEXT] 软件 图标  185x175 @(0,0)  TXT="软件 图标"
+  [FRAME] Group 2  185x175 @(3221,81)
+    [ROUNDED_RECTANGLE] Rectangle 1  185x175 @(0,0)
+    [TEXT] 软件 图标  185x175 @(0,0)  TXT="软件 图标"
+  [FRAME] Group 3  185x175 @(3448,81)
+    [ROUNDED_RECTANGLE] Rectangle 1  185x175 @(0,0)
+    [TEXT] 软件 图标  185x175 @(0,0)  TXT="软件 图标"
+  [FRAME] Group 4  185x175 @(3675,81)
+    [ROUNDED_RECTANGLE] Rectangle 1  185x175 @(0,0)
+    [TEXT] 软件 图标  185x175 @(0,0)  TXT="软件 图标"
+  [TEXT] Cover Photo  1046x305 @(1477,810)  TXT="Cover Photo"
+
+====================================================================================================
+## CHILD 1: Game Development Iteration  id=23:20 visible=True
+[FRAME] Game Development Iteration  4000x2000 @(1412,8157)
+  [FRAME] Group 34  1850x834.14404296875 @(66,101)
+    [FRAME] Group 5  1128.0853271484375x610.7913818359375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 2  1128.0853271484375x610.7913818359375 @(0,0)
+      [TEXT] Key Mechanic Version 重要机制第一版本  1128.0853271484375x610.7913818359375 @(0,0)  TXT="Key Mechanic Version / 重要机制第一版本"
+    [FRAME] Group 9  711x410.1440734863281 @(1139,424)
+      [ROUNDED_RECTANGLE] Rectangle 2  711x410.1440734863281 @(0,0)
+      [TEXT] 试玩/代码图示  711x410.1440734863281 @(0,0)  TXT="试玩/代码图示"
+    [FRAME] Group 13  711x410.1440734863281 @(1139,0)
+      [ROUNDED_RECTANGLE] Rectangle 2  711x410.1440734863281 @(0,0)
+      [TEXT] 游戏图示  711x410.1440734863281 @(0,0)  TXT="游戏图示"
+    [TEXT] Explanation 解释  1115x205 @(5,629)  TXT="Explanation 解释"
+  [FRAME] Group 36  1850x834.14404296875 @(66,1095)
+    [FRAME] Group 5  1128.0853271484375x610.7913818359375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 2  1128.0853271484375x610.7913818359375 @(0,0)
+      [TEXT] Key Mechanic Version 重要机制第三版本  1128.0853271484375x610.7913818359375 @(0,0)  TXT="Key Mechanic Version / 重要机制第三版本"
+    [FRAME] Group 9  711x410.1440734863281 @(1139,424)
+      [ROUNDED_RECTANGLE] Rectangle 2  711x410.1440734863281 @(0,0)
+      [TEXT] 试玩/代码图示  711x410.1440734863281 @(0,0)  TXT="试玩/代码图示"
+    [FRAME] Group 13  711x410.1440734863281 @(1139,0)
+      [ROUNDED_RECTANGLE] Rectangle 2  711x410.1440734863281 @(0,0)
+      [TEXT] 游戏图示  711x410.1440734863281 @(0,0)  TXT="游戏图示"
+    [TEXT] Explanation 解释  1115x205 @(5,629)  TXT="Explanation 解释"
+  [FRAME] Group 35  1850x834.14404296875 @(2079,101)
+    [FRAME] Group 5  1128.0853271484375x610.7913818359375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 2  1128.0853271484375x610.7913818359375 @(0,0)
+      [TEXT] Key Mechanic Version 02 重要机制第二版本  1128.0853271484375x610.7913818359375 @(0,0)  TXT="Key Mechanic Version 02 / 重要机制第二版本"
+    [FRAME] Group 9  711x410.1440734863281 @(1139,424)
+      [ROUNDED_RECTANGLE] Rectangle 2  711x410.1440734863281 @(0,0)
+      [TEXT] 试玩/代码图示  711x410.1440734863281 @(0,0)  TXT="试玩/代码图示"
+    [FRAME] Group 13  711x410.1440734863281 @(1139,0)
+      [ROUNDED_RECTANGLE] Rectangle 2  711x410.1440734863281 @(0,0)
+      [TEXT] 游戏图示  711x410.1440734863281 @(0,0)  TXT="游戏图示"
+    [TEXT] Explanation 解释  1115x205 @(5,629)  TXT="Explanation 解释"
+  [FRAME] Group 37  1850x834.14404296875 @(2079,1095)
+    [FRAME] Group 5  1128.0853271484375x610.7913818359375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 2  1128.0853271484375x610.7913818359375 @(0,0)
+      [TEXT] Key Mechanic Version 02 重要机制第四版本  1128.0853271484375x610.7913818359375 @(0,0)  TXT="Key Mechanic Version 02 / 重要机制第四版本"
+    [FRAME] Group 9  711x410.1440734863281 @(1139,424)
+      [ROUNDED_RECTANGLE] Rectangle 2  711x410.1440734863281 @(0,0)
+      [TEXT] 试玩/代码图示  711x410.1440734863281 @(0,0)  TXT="试玩/代码图示"
+    [FRAME] Group 13  711x410.1440734863281 @(1139,0)
+      [ROUNDED_RECTANGLE] Rectangle 2  711x410.1440734863281 @(0,0)
+      [TEXT] 游戏图示  711x410.1440734863281 @(0,0)  TXT="游戏图示"
+    [TEXT] Explanation 解释  1115x205 @(5,629)  TXT="Explanation 解释"
+
+====================================================================================================
+## CHILD 2: Settings  id=23:65 visible=True
+[FRAME] Settings  4000x2000 @(1412,5857)
+  [FRAME] Group 23  719.067138671875x874.2250366210938 @(81,146)
+    [ROUNDED_RECTANGLE] Rectangle 3  719.067138671875x874.2250366210938 @(0,0)
+    [TEXT] Inspiration 灵感  719.067138671875x874.2250366210938 @(0,0)  TXT="Inspiration / 灵感"
+  [FRAME] Group 24  715.9632568359375x873.7347412109375 @(829,146)
+    [ROUNDED_RECTANGLE] Rectangle 3  715.9632568359375x873.7347412109375 @(0,0)
+    [TEXT] Research 调研  715.9632568359375x873.7347412109375 @(0,0)  TXT="Research / 调研"
+  [FRAME] Group 31  715.9632568359375x873.7347412109375 @(829,1052)
+    [ROUNDED_RECTANGLE] Rectangle 3  715.9632568359375x873.7347412109375 @(0,0)
+    [TEXT] Target Player 目标玩家群体  715.9632568359375x873.7347412109375 @(0,0)  TXT="Target Player / 目标玩家群体"
+  [FRAME] Group 25  719.067138671875x873.7347412109375 @(81,1052)
+    [ROUNDED_RECTANGLE] Rectangle 3  719.067138671875x873.7347412109375 @(0,0)
+    [TEXT] Reference 参考  719.067138671875x873.7347412109375 @(0,0)  TXT="Reference / 参考"
+  [FRAME] Group 27  2346x561.7213134765625 @(1588,146)
+    [FRAME] Group 26  2346x561.7213134765625 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  2346x561.7213134765625 @(0,0)
+      [TEXT] Mechanics Description 玩法机制介绍  2346x561.7213134765625 @(0,0)  TXT="Mechanics  / Description / 玩法机制介绍"
+  [FRAME] Group 28  1136.031982421875x1165.1287841796875 @(1588,761)
+    [FRAME] Group 26  1136.031982421875x1165.1287841796875 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1136.031982421875x1165.1287841796875 @(0,0)
+      [TEXT] Game Loop 玩法循环  1136.031982421875x1165.1287841796875 @(0,0)  TXT="Game Loop / 玩法循环"
+  [FRAME] Group 30  1163.0244140625x1172.423828125 @(2771,754)
+    [FRAME] Group 26  1163.0244140625x1172.423828125 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1163.0244140625x1172.423828125 @(0,0)
+      [TEXT] Player Input 输入方式  1163.0244140625x1172.423828125 @(0,0)  TXT="Player Input / 输入方式"
+
+====================================================================================================
+## CHILD 3: Game Mechanics  id=23:90 visible=True
+[FRAME] Game Mechanics  4000x2000 @(1412,10457)
+  [FRAME] Group 30  982x1728 @(2036,181)
+    [FRAME] Group 26  982x1728 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  982x1728 @(0,0)
+      [TEXT] Game Flow 流程图  982x1728 @(0,0)  TXT="Game Flow / 流程图"
+  [FRAME] Group 31  883x1725.99072265625 @(3054,183)
+    [FRAME] Group 26  883x1725.99072265625 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  883x1725.99072265625 @(0,0)
+      [TEXT] Level Metrics 关卡规尺单位  883x1725.99072265625 @(0,0)  TXT="Level Metrics / 关卡规尺单位"
+  [FRAME] Group 29  943x835.7989501953125 @(78,1068)
+    [FRAME] Group 26  943x835.7989501953125 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.7989501953125 @(0,0)
+      [TEXT] Narrative Setting 游戏叙事设定  943x835.7989501953125 @(0,0)  TXT="Narrative Setting / 游戏叙事设定"
+  [FRAME] Group 32  943x835.7989501953125 @(1057,1073)
+    [FRAME] Group 26  943x835.7989501953125 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.7989501953125 @(0,0)
+      [TEXT] Goals Hierarchy 游戏目标 （短/中/长期）  943x835.7989501953125 @(0,0)  TXT="Goals Hierarchy / 游戏目标 / （短/中/长期）"
+  [FRAME] Group 30  943x835.6162109375 @(78,181)
+    [FRAME] Group 26  943x835.6162109375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.6162109375 @(0,0)
+      [TEXT] Character Setting 游戏角色设定  943x835.6162109375 @(0,0)  TXT="Character Setting / 游戏角色设定"
+  [FRAME] Group 33  943x835.6162109375 @(1057,186)
+    [FRAME] Group 26  943x835.6162109375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.6162109375 @(0,0)
+      [TEXT] Camera Control 相机控制  943x835.6162109375 @(0,0)  TXT="Camera Control / 相机控制"
+
+====================================================================================================
+## CHILD 4: Level 01 Design  id=23:115 visible=True
+[FRAME] Level 01 Design  4000x2000 @(1412,12757)
+  [FRAME] Group 29  1681x1399 @(940,101)
+    [FRAME] Group 26  1681x1399 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1681x1399 @(0,0)
+      [TEXT] Level Floor Plan 关卡设计图  1681x1399 @(0,0)  TXT="Level Floor Plan / 关卡设计图"
+  [FRAME] Group 33  1255x870.9501342773438 @(2667,1028)
+    [FRAME] Group 26  1255x870.9501342773438 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1255x870.9501342773438 @(0,0)
+      [TEXT] Description of Level Design 关卡设计图说明  1255x870.9501342773438 @(0,0)  TXT="Description of  / Level Design / 关卡设计图说明"
+  [FRAME] Group 34  1255x901 @(2667,101)
+    [FRAME] Group 26  1255x901 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1255x901 @(0,0)
+      [TEXT] Guidance Design 引导设计 （灯光/图形/引导线）  1255x900.8621215820312 @(0,0)  TXT="Guidance Design / 引导设计 / （灯光/图形/引导线）"
+  [FRAME] Group 32  820x722.066162109375 @(78,1177)
+    [FRAME] Group 26  820x722.066162109375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  820x722.066162109375 @(0,0)
+      [TEXT] Level Sketch 前期草图  820x722.066162109375 @(0,0)  TXT="Level Sketch / 前期草图"
+  [FRAME] Group 35  1681x361.066162109375 @(940,1538)
+    [FRAME] Group 26  1681x361.066162109375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1681x361.066162109375 @(0,0)
+      [TEXT] Emotion Flow / Level Pace 玩家情感变化/关卡节奏  1681x361.066162109375 @(0,0)  TXT="Emotion Flow / Level Pace / 玩家情感变化/关卡节奏"
+  [FRAME] Group 31  820x1051.68115234375 @(78,101)
+    [FRAME] Group 26  820x1051.68115234375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  820x1051.68115234375 @(0,0)
+      [TEXT] Player Flow 玩家动线图  820x1051.68115234375 @(0,0)  TXT="Player Flow / 玩家动线图"
+
+====================================================================================================
+## CHILD 5: Art Creation Display  id=23:140 visible=True
+[FRAME] Art Creation Display  4000x2000 @(1412,15057)
+  [FRAME] Group 5  631x450.9473571777344 @(105,59)
+    [ROUNDED_RECTANGLE] Rectangle 2  631x450.9473571777344 @(0,0)
+    [TEXT] 2D Assets  631x450.9473571777344 @(0,0)  TXT="2D Assets"
+  [FRAME] Group 16  631x450.9473571777344 @(105,525)
+    [ROUNDED_RECTANGLE] Rectangle 2  631x450.9473571777344 @(0,0)
+    [TEXT] 2D Assets  631x450.9473571777344 @(0,0)  TXT="2D Assets"
+  [FRAME] Group 12  631x450.9473571777344 @(105,990)
+    [ROUNDED_RECTANGLE] Rectangle 2  631x450.9473571777344 @(0,0)
+    [TEXT] 3D Assets  631x450.9473571777344 @(0,0)  TXT="3D Assets"
+  [FRAME] Group 19  631x450.9473571777344 @(105,1456)
+    [ROUNDED_RECTANGLE] Rectangle 2  631x450.9473571777344 @(0,0)
+    [TEXT] 3D Assets  631x450.9473571777344 @(0,0)  TXT="3D Assets"
+  [FRAME] Group 10  631x450.9473571777344 @(771,59)
+    [ROUNDED_RECTANGLE] Rectangle 2  631x450.9473571777344 @(0,0)
+    [TEXT] 2D Assets  631x450.9473571777344 @(0,0)  TXT="2D Assets"
+  [FRAME] Group 17  631x450.9473571777344 @(771,525)
+    [ROUNDED_RECTANGLE] Rectangle 2  631x450.9473571777344 @(0,0)
+    [TEXT] 2D Assets  631x450.9473571777344 @(0,0)  TXT="2D Assets"
+  [FRAME] Group 13  631x450.9473571777344 @(771,990)
+    [ROUNDED_RECTANGLE] Rectangle 2  631x450.9473571777344 @(0,0)
+    [TEXT] 3D Assets  631x450.9473571777344 @(0,0)  TXT="3D Assets"
+  [FRAME] Group 20  631x450.9473571777344 @(771,1456)
+    [ROUNDED_RECTANGLE] Rectangle 2  631x450.9473571777344 @(0,0)
+    [TEXT] 3D Assets  631x450.9473571777344 @(0,0)  TXT="3D Assets"
+  [FRAME] Group 9  1800.5579833984375x582.8114624023438 @(1447,59)
+    [ROUNDED_RECTANGLE] Rectangle 2  1800.5579833984375x582.8114624023438 @(0,0)
+    [TEXT] 创作日程记录 Milestone  1800.5579833984375x582.8114624023438 @(0,0)  TXT="创作日程记录 / Milestone"
+  [ROUNDED_RECTANGLE] Rectangle 2  655x431 @(3281,59)
+  [ROUNDED_RECTANGLE] Rectangle 3  706x624 @(2542,668)
+  [ROUNDED_RECTANGLE] Rectangle 4  706x584 @(1437,1323)
+  [TEXT] Workflow 01  655x431 @(3281,59)  TXT="Workflow 01"
+  [ROUNDED_RECTANGLE] Rectangle 2  655x435 @(3281,557)
+  [TEXT] Workflow 02  655x435 @(3281,557)  TXT="Workflow 02"
+  [ROUNDED_RECTANGLE] Rectangle 2  655x426 @(3280,1043)
+  [TEXT] Workflow 03  655x426 @(3283,1040)  TXT="Workflow 03"
+  [ROUNDED_RECTANGLE] Rectangle 2  655x387 @(3281,1520)
+  [TEXT] Workflow 04  655x387 @(3281,1520)  TXT="Workflow 04"
+  [FRAME] Group 15  1811x1238 @(1437,668)
+    [ROUNDED_RECTANGLE] Rectangle 2  1069.5579833984375x624 @(0,0)
+    [TEXT] Creation Process Documentation  1069.5579833984375x624 @(0,0)  TXT="Creation Process Documentation"
+    [TEXT] 描述  706x624 @(1105,0)  TXT="描述"
+    [TEXT] 描述  706x583 @(0,655)  TXT="描述"
+  [FRAME] Group 22  1069.5579833984375x582.8114624023438 @(2178,1323)
+    [ROUNDED_RECTANGLE] Rectangle 2  1069.5579833984375x582.8114624023438 @(0,0)
+    [TEXT] Creation Process Documentation  1069.5579833984375x582.8114624023438 @(0,0)  TXT="Creation Process Documentation"
+
+====================================================================================================
+## CHILD 6: Playtest & Feedback, Future Plan  id=23:186 visible=True
+[FRAME] Playtest & Feedback, Future Plan  4000x2000 @(1412,17357)
+  [FRAME] Group 5  1178x715.8885498046875 @(53,28)
+    [ROUNDED_RECTANGLE] Rectangle 2  1178x715.8885498046875 @(0,0)
+    [TEXT] Playtest Photo 测试照片  1178x715.8885498046875 @(0,0)  TXT="Playtest Photo / 测试照片"
+  [FRAME] Group 7  1178x715.8885498046875 @(1281,28)
+    [ROUNDED_RECTANGLE] Rectangle 2  1178x715.8885498046875 @(0,0)
+    [TEXT] Playtest Photo 测试照片  1178x715.8885498046875 @(0,0)  TXT="Playtest Photo / 测试照片"
+  [FRAME] Group 9  1412x1944 @(2509,28)
+    [ROUNDED_RECTANGLE] Rectangle 2  1412x1944 @(0,0)
+    [TEXT] Project Management 项目管理图  1412x1944 @(0,0)  TXT="Project Management / 项目管理图"
+  [FRAME] Group 6  1178x715.8885498046875 @(53,1028)
+    [ROUNDED_RECTANGLE] Rectangle 2  1178x715.8885498046875 @(0,0)
+    [TEXT] Playtest Photo 测试照片  1178x715.8885498046875 @(0,0)  TXT="Playtest Photo / 测试照片"
+  [FRAME] Group 8  1178x715.8885498046875 @(1281,1028)
+    [ROUNDED_RECTANGLE] Rectangle 2  1178x715.8885498046875 @(0,0)
+    [TEXT] Playtest Photo 测试照片  1178x715.8885498046875 @(0,0)  TXT="Playtest Photo / 测试照片"
+  [TEXT] Feedback: Update:  1167x193 @(64,779)  TXT="Feedback: /   / Update: / "
+  [TEXT] Feedback: Update:  1167x193 @(1292,779)  TXT="Feedback: /   / Update: / "
+  [TEXT] Feedback: Update:  1167x193 @(64,1779)  TXT="Feedback: /   / Update: / "
+  [TEXT] Feedback: Update:  1167x193 @(1292,1779)  TXT="Feedback: /   / Update: / "
+
+====================================================================================================
+## CHILD 7: Step 02. 将整理的信息按下方页面顺序，整理到对应页面的右侧空白处  id=23:206 visible=True
+[TEXT] Step 02. 将整理的信息按下方页面顺序，整理到对应页面的右侧空白处  4986x1571 @(919,803)  TXT="Step 02.  / 将整理的信息按下方页面顺序，整理到对应页面的右侧空白处"
+
+====================================================================================================
+## CHILD 8: 机制  id=23:207 visible=True
+[TEXT] 机制  4000x477 @(1412,2730)  TXT="机制"
+
+====================================================================================================
+## CHILD 9: 机制  id=25:2 visible=True
+[TEXT] 机制  4000x477 @(13417,1446)  TXT="机制"
+
+====================================================================================================
+## CHILD 10: 机制  id=25:3 visible=True
+[TEXT] 机制  4000x477 @(6804,1474)  TXT="机制"
+
+====================================================================================================
+## CHILD 11: Cover  id=25:4 visible=True
+[FRAME] Cover  4000x2000 @(13417,2273)
+  [ROUNDED_RECTANGLE] 168a0c78a24e897eb21ed412b6b7e24 1  4000x1919 @(0,41)  IMGS=47ef01ac(1920x921.jpg)
+  [TEXT] Paper Man  1547x211 @(114,1085)  TXT="Paper Man"
+  [TEXT] Game Summary : A 2D figure confined on a sheet o  2061x491 @(1838,1442)  TXT="Game Summary :  / A 2D figure confined on a sheet of paper consumes its own lines to traverse the entire room …"
+  [TEXT] # #Game Pillar #Game Pillar  591x223 @(3269,1085)  TXT="# / #Game Pillar / #Game Pillar"
+  [TEXT] Production Date: 2026.7. Team Member As Game Des  1689x335 @(114,1434)  TXT="Production Date: 2026.7. / Team Member  / As Game Designer / Artist  / Video Link:"
+  [ROUNDED_RECTANGLE] ae75089d1280da46eafe55ebab85197 1  336x125 @(3547,121)  IMGS=b7993df5(1988x738.png)
+  [ROUNDED_RECTANGLE] aea150e4669d2f0c028ff7b5f19aa0f 1  142x116 @(3350,121)  IMGS=c0f12ca5(1962x1601.png)
+
+====================================================================================================
+## CHILD 12: Cover  id=25:12 visible=True
+[FRAME] Cover  4000x2000 @(6804,2301)
+  [ROUNDED_RECTANGLE] 168a0c78a24e897eb21ed412b6b7e24 1  4000x1919 @(0,41)  IMGS=47ef01ac(1920x921.jpg)
+  [TEXT] Paper Man  1547x211 @(114,1085)  TXT="Paper Man"
+  [TEXT] Game Summary : 一个纸面上的2D小人，通过消耗自身线条，闯关穿越整座房间来救赎创造  2061x491 @(1838,1442)  TXT="Game Summary :  / 一个纸面上的2D小人，通过消耗自身线条，闯关穿越整座房间来救赎创造出他的那个三维下失败的游戏制作者"
+  [TEXT] # #Game Pillar #Game Pillar  591x223 @(3269,1085)  TXT="# / #Game Pillar / #Game Pillar"
+  [TEXT] Production Date: 2026.7. Team Member As Game Des  1689x335 @(114,1434)  TXT="Production Date: 2026.7. / Team Member  / As Game Designer / Artist  / Video Link:"
+  [ROUNDED_RECTANGLE] ae75089d1280da46eafe55ebab85197 1  336x125 @(3547,121)  IMGS=b7993df5(1988x738.png)
+  [ROUNDED_RECTANGLE] aea150e4669d2f0c028ff7b5f19aa0f 1  142x116 @(3350,121)  IMGS=c0f12ca5(1962x1601.png)
+
+====================================================================================================
+## CHILD 13: Settings  id=25:20 visible=True
+[FRAME] Settings  4000x2000 @(13417,4573)
+  [FRAME] Group 23  719.067138671875x892 @(81,146)
+    [ROUNDED_RECTANGLE] Rectangle 3  719.067138671875x874.2250366210938 @(0,0)
+    [TEXT] Inspiration  564x172 @(78,20)  TXT="Inspiration"
+    [TEXT] Discussions surrounding workplace anxiety, self-  606x704 @(65,188)  TXT="Discussions surrounding workplace anxiety, self-actualization and life choices reflect people’s universal desi…"
+  [FRAME] Group 24  715.9632568359375x873.7347412109375 @(829,146)
+    [ROUNDED_RECTANGLE] Rectangle 3  715.9632568359375x873.7347412109375 @(0,0)
+  [TEXT] Research  591x192 @(891,213)  TXT="Research / "
+  [TEXT] As work pressure grows in contemporary society,   591x909 @(912,334)  TXT="As work pressure grows in contemporary society, numerous people with aspirations are confined by monotonous, s…"
+  [FRAME] Group 31  715.9632568359375x873.7347412109375 @(829,1052)
+    [ROUNDED_RECTANGLE] Rectangle 3  715.9632568359375x873.7347412109375 @(0,0)
+  [FRAME] Group 25  719.067138671875x873.7347412109375 @(81,1052)
+    [ROUNDED_RECTANGLE] Rectangle 3  719.067138671875x873.7347412109375 @(0,0)
+    [TEXT] Reference  502x178 @(109,31)  TXT="Reference"
+    [TEXT] The Pedestrian Line Rider Super Mario Bros  569x308 @(83,346)  TXT="The Pedestrian / Line Rider / Super Mario Bros"
+  [FRAME] Group 27  2469x561.7213134765625 @(1465,146)
+    [FRAME] Group 26  2469x561.7213134765625 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  2346x561.7213134765625 @(123,0)
+      [TEXT] Mechanics Description  1330x110 @(0,24)  TXT="Mechanics Description"
+      [TEXT] Players can press Tab to switch to the interface  2219x380 @(177,167)  TXT="Players can press Tab to switch to the interface for controlling a 2D stick figure. By consuming their line re…"
+  [FRAME] Group 28  1136.031982421875x1165.1287841796875 @(1588,761)
+    [FRAME] Group 26  1136.031982421875x1165.1287841796875 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1136.031982421875x1165.1287841796875 @(0,0)
+      [TEXT] Game Loop  581x198 @(8,0)  TXT="Game Loop"
+    [TEXT] Players enter the game—Press Tab directly to ent  1007x943 @(54,204)  TXT="Players enter the game—Press Tab directly to enter the 2D character control mode / Explore the map and trigger…"
+  [FRAME] Group 30  1450.0244140625x1172.423828125 @(2771,754)
+    [FRAME] Group 26  1163.0244140625x1172.423828125 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1163.0244140625x1172.423828125 @(0,0)
+      [TEXT] Player Input  566x152 @(38,30)  TXT="Player Input"
+    [TEXT] W A S D Movement Tab Enter 2D character control   1376x586 @(74,325)  TXT="W A S D             Movement / Tab                    Enter 2D character /                           control m…"
+  [ROUNDED_RECTANGLE] image 17  422x236 @(983,1376)  IMGS=26a9477d(2074x1161.png)
+  [ROUNDED_RECTANGLE] 522260ba2ff340dd94707fcd7dfae99 2  422x230 @(983,1665)  IMGS=cfb053d6(1290x1063.jpg)
+  [ROUNDED_RECTANGLE] 605d14936110d33cf178ddf822c02e4 2  422x238 @(983,1083)  IMGS=87ee3a0f(1290x726.jpg)
+
+====================================================================================================
+## CHILD 14: Settings  id=25:53 visible=True
+[FRAME] Settings  4000x2000 @(6804,4601)
+  [FRAME] Group 23  719.067138671875x959 @(81,146)
+    [ROUNDED_RECTANGLE] Rectangle 3  719.067138671875x874.2250366210938 @(0,0)
+    [TEXT] Inspiration  564x172 @(78,20)  TXT="Inspiration"
+    [TEXT] 围绕职场焦虑、自我实现和人生选择的讨论，也反映出人们渴望突破舒适圈、重新寻找生活方向的共同需求，  578x761 @(78,198)  TXT="围绕职场焦虑、自我实现和人生选择的讨论，也反映出人们渴望突破舒适圈、重新寻找生活方向的共同需求，这成为《Paper man》的创作灵感。 / "
+  [FRAME] Group 24  715.9632568359375x1046 @(829,146)
+    [ROUNDED_RECTANGLE] Rectangle 3  715.9632568359375x873.7347412109375 @(0,0)
+    [TEXT] Research  591x192 @(63,53)  TXT="Research / "
+    [TEXT] 当今社会工作压力不断增加，许多心怀理想的人被稳定却重复的生活束缚，逐渐陷入自我怀疑与固有思维。  549x786 @(84,260)  TXT="当今社会工作压力不断增加，许多心怀理想的人被稳定却重复的生活束缚，逐渐陷入自我怀疑与固有思维。"
+  [FRAME] Group 31  715.9632568359375x873.7347412109375 @(829,1052)
+    [ROUNDED_RECTANGLE] Rectangle 3  715.9632568359375x873.7347412109375 @(0,0)
+  [FRAME] Group 25  719.067138671875x873.7347412109375 @(81,1052)
+    [ROUNDED_RECTANGLE] Rectangle 3  719.067138671875x873.7347412109375 @(0,0)
+    [TEXT] Reference  502x178 @(109,23)  TXT="Reference"
+    [TEXT] The Pedestrian Line Rider Super Mario Bros  569x308 @(83,378)  TXT="The Pedestrian / Line Rider / Super Mario Bros"
+  [FRAME] Group 27  2478x561.7213134765625 @(1456,146)
+    [FRAME] Group 26  2478x561.7213134765625 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  2346x561.7213134765625 @(132,0)
+      [TEXT] Mechanics Description  1330x110 @(0,24)  TXT="Mechanics Description"
+      [TEXT] 玩家可以选择tab进入操控2D火柴人页面，通过消耗自身线条资源绘制p跳跃平台，与纸面上原有的平台  2301x380 @(177,142)  TXT="玩家可以选择tab进入操控2D火柴人页面，通过消耗自身线条资源绘制p跳跃平台，与纸面上原有的平台关卡相结合前进通关，每一回合关卡都设有一隐藏钥匙，获取钥匙可增加自身线条长度资源，以达到绘制更多的平台，且只有获取钥匙后方可…"
+  [FRAME] Group 28  1136.031982421875x1165.12890625 @(1588,761)
+    [FRAME] Group 26  1136.031982421875x1165.1287841796875 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1136.031982421875x1165.1287841796875 @(0,0)
+      [TEXT] Game Loop  581x198 @(0,0)  TXT="Game Loop"
+    [TEXT] 玩家进入游戏——直接tab进入2D小人操控模式/游览地图触发三件物体剧情引导玩家前往电脑桌前操控  1062x935 @(45,151)  TXT="玩家进入游戏——直接tab进入2D小人操控模式/游览地图触发三件物体剧情引导玩家前往电脑桌前操控2D小人——玩家阅读展板上小票内键位及功能操作提示——玩家消耗身体线条资源闯关获得钥匙及线条长度资源——通过1、2、3关——…"
+  [FRAME] Group 30  1163.0244140625x1172.423828125 @(2771,754)
+    [FRAME] Group 26  1163.0244140625x1172.423828125 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1163.0244140625x1172.423828125 @(0,0)
+      [TEXT] Player Input  566x152 @(38,30)  TXT="Player Input"
+    [TEXT] W A S D 方向 tab 进入操控2D小人模式 Space 跳 R 重置关卡 mouse-1  911x500 @(92,336)  TXT="W A S D   方向 / tab           进入操控2D小人模式 / Space      跳 / R              重置关卡 / mouse-1  画线条 / E               …"
+  [ROUNDED_RECTANGLE] image 16  422x236 @(976,1379)  IMGS=26a9477d(2074x1161.png)
+  [ROUNDED_RECTANGLE] 522260ba2ff340dd94707fcd7dfae99 1  422x230 @(976,1668)  IMGS=cfb053d6(1290x1063.jpg)
+  [ROUNDED_RECTANGLE] 605d14936110d33cf178ddf822c02e4 1  422x238 @(976,1086)  IMGS=87ee3a0f(1290x726.jpg)
+
+====================================================================================================
+## CHILD 15: Game Development Iteration  id=25:86 visible=True
+[FRAME] Game Development Iteration  4000x2000 @(6804,6901)
+  [FRAME] Group 37  1829.0244140625x1939 @(2127,61)
+    [FRAME] Group 5  1829.0244140625x1939 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1829.0244140625x1939 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 2  1071.8282470703125x610.7913818359375 @(46,1034)
+  [ROUNDED_RECTANGLE] Rectangle 3  1809x1939 @(50,61)
+  [ROUNDED_RECTANGLE] Rectangle 3  1718x760 @(91,105)
+  [ROUNDED_RECTANGLE] Rectangle 4  1718x800 @(91,886)
+  [ROUNDED_RECTANGLE] Rectangle 6  1707x810 @(2173,105)
+  [ROUNDED_RECTANGLE] Rectangle 7  1707x1006 @(2173,962)
+  [ROUNDED_RECTANGLE] 1874e31a115fdcf70944694ae15fa5e 1  913x514 @(2230,150)  IMGS=357c7f78(1809x1018.jpg)
+  [ROUNDED_RECTANGLE] 2e9a1b0ba5af6cb780d8bbfd3b749af 1  940x529 @(132,915)  IMGS=19c7077d(1823x1025.jpg)
+  [TEXT] 玩家通过云朵图6来到素描线稿图7，需要翻越素描线稿的斜坡和山，在几何体背后找到key4，随后t通  940x264 @(132,1461)  TXT="玩家通过云朵图6来到素描线稿图7，需要翻越素描线稿的斜坡和山，在几何体背后找到key4，随后t通过画线抵达图右上角的平台，进入图8“line rider”过度图，在下方曲线图中跳跃绘制平台，前往位于衣柜上垂下来的图纸，图…"
+  [ROUNDED_RECTANGLE] a1c06b682d39b62b3a031099996f85e 1  566x319 @(1165,150)  IMGS=f32cde03(1795x1010.jpg)
+  [ROUNDED_RECTANGLE] 484832f2a4691ace477628c420a4a84 1  566x319 @(1165,915)  IMGS=21cae62c(1809x1018.jpg)
+  [ROUNDED_RECTANGLE] 3b571abc566c3337a4e205c7189a15a 1  567x319 @(3245,1000)  IMGS=262dcedb(1795x1010.jpg)
+  [ROUNDED_RECTANGLE] 78cdfc29b65b981d7355862306e044e 1  567x319 @(3238,156)  IMGS=05f3663b(1823x1025.jpg)
+  [ROUNDED_RECTANGLE] image 20  566x354 @(1165,1253)  IMGS=b779be0f(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(832) 1  566x354 @(1165,487)  IMGS=71a7207e(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(833) 1  567x354 @(3238,517)  IMGS=f5d55fc8(2560x1600.png)
+  [ROUNDED_RECTANGLE] 13bf00e6342bc4ae2339d7c3383949a 1  571x311 @(3245,1386)  IMGS=afe5310c(1024x558.jpg)
+  [ROUNDED_RECTANGLE] 4006d432cd14ede59aaf151889fa1f9 1  915x515 @(2237,1000)  IMGS=68182fe8(1795x1010.jpg)
+  [TEXT] 玩家通过图9瀑布过渡图抵达图 10后，将通过画线及关卡原有平台，跳跃前往图中木箱找到key5。图  915x322 @(2237,1544)  TXT="玩家通过图9瀑布过渡图抵达图 10后，将通过画线及关卡原有平台，跳跃前往图中木箱找到key5。图11位于半开的衣柜门上，无法直接到达，玩家获取key5后可在当前柜门选择关闭对面柜门，图10与图11即可交汇。玩家前往图11…"
+  [ROUNDED_RECTANGLE] Rectangle 5  1718x243 @(91,1725)
+  [TEXT] 新奇探索（观察场景）——压抑疑惑（研究小人基础操作）——明朗（认识础操作及玩法）——有趣（闯关中  1573x210 @(132,1855)  TXT="新奇探索（观察场景）——压抑疑惑（研究小人基础操作）——明朗（认识础操作及玩法）——有趣（闯关中操作逐渐熟练）——深思（通关后理解游戏传达含义）"
+  [TEXT] Emotion Flow / Level Pace  1185x205 @(91,1687)  TXT="Emotion Flow / Level Pace"
+
+====================================================================================================
+## CHILD 16: Game Development Iteration  id=25:112 visible=True
+[FRAME] Game Development Iteration  4000x2000 @(13417,6901)
+  [FRAME] Group 37  1829.0244140625x1939 @(2127,61)
+    [FRAME] Group 5  1829.0244140625x1939 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1829.0244140625x1939 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 2  1071.8282470703125x610.7913818359375 @(46,1034)
+  [ROUNDED_RECTANGLE] Rectangle 3  1809x1939 @(50,61)
+  [ROUNDED_RECTANGLE] Rectangle 3  1718x760 @(91,105)
+  [ROUNDED_RECTANGLE] Rectangle 4  1718x800 @(91,886)
+  [ROUNDED_RECTANGLE] Rectangle 6  1707x810 @(2173,105)
+  [ROUNDED_RECTANGLE] Rectangle 7  1707x1006 @(2173,962)
+  [ROUNDED_RECTANGLE] 1874e31a115fdcf70944694ae15fa5e 1  913x514 @(2230,150)  IMGS=357c7f78(1809x1018.jpg)
+  [ROUNDED_RECTANGLE] 2e9a1b0ba5af6cb780d8bbfd3b749af 1  940x529 @(132,915)  IMGS=19c7077d(1823x1025.jpg)
+  [ROUNDED_RECTANGLE] a1c06b682d39b62b3a031099996f85e 1  566x319 @(1165,150)  IMGS=f32cde03(1795x1010.jpg)
+  [ROUNDED_RECTANGLE] 484832f2a4691ace477628c420a4a84 1  566x319 @(1165,915)  IMGS=21cae62c(1809x1018.jpg)
+  [ROUNDED_RECTANGLE] 3b571abc566c3337a4e205c7189a15a 1  567x319 @(3245,1000)  IMGS=262dcedb(1795x1010.jpg)
+  [ROUNDED_RECTANGLE] 78cdfc29b65b981d7355862306e044e 1  567x319 @(3238,156)  IMGS=05f3663b(1823x1025.jpg)
+  [ROUNDED_RECTANGLE] image 20  566x354 @(1165,1253)  IMGS=b779be0f(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(832) 1  566x354 @(1165,487)  IMGS=71a7207e(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(833) 1  567x354 @(3238,517)  IMGS=f5d55fc8(2560x1600.png)
+  [ROUNDED_RECTANGLE] 13bf00e6342bc4ae2339d7c3383949a 1  571x311 @(3245,1386)  IMGS=afe5310c(1024x558.jpg)
+  [ROUNDED_RECTANGLE] 4006d432cd14ede59aaf151889fa1f9 1  915x515 @(2237,1000)  IMGS=68182fe8(1795x1010.jpg)
+  [ROUNDED_RECTANGLE] Rectangle 5  1718x243 @(91,1725)
+  [TEXT] Emotion Flow / Level Pace  1185x205 @(91,1687)  TXT="Emotion Flow / Level Pace"
+  [TEXT] Curious Exploration (Scene observation) — Dismay  1573x120 @(132,1832)  TXT="Curious Exploration (Scene observation) — Dismay & Confusion (Learning stick figure basics) — Enlightenment (M…"
+  [TEXT] After players read the blue receipt-shaped Game   930x262 @(132,685)  TXT="After players read the blue receipt-shaped Game Control Guide on the right side of the exhibition board, they …"
+  [TEXT] Players travel from the transitional Scene 4 ins  913x454 @(2230,688)  TXT="Players travel from the transitional Scene 4 inside the computer to Scene 5, the turning layer placed in the c…"
+  [TEXT] Players travel through Scene 6 (cloud illustrati  940x311 @(132,1472)  TXT="Players travel through Scene 6 (cloud illustration) to reach Scene 7 (sketch line art) — They need to climb ov…"
+  [TEXT] Players reach Scene 10 via Scene 9, the waterfal  915x322 @(2237,1548)  TXT="Players reach Scene 10 via Scene 9, the waterfall transition — Draw lines and use existing platforms to jump t…"
+
+====================================================================================================
+## CHILD 17: 535face8af053aa46d6c1e0f3a91b9a 1  id=25:140 visible=True
+[ROUNDED_RECTANGLE] 535face8af053aa46d6c1e0f3a91b9a 1  929x523 @(6938,7045)  IMGS=f4c7068f(1795x1010.jpg)
+
+====================================================================================================
+## CHILD 18: 535face8af053aa46d6c1e0f3a91b9a 2  id=25:141 visible=True
+[ROUNDED_RECTANGLE] 535face8af053aa46d6c1e0f3a91b9a 2  929x523 @(13551,7045)  IMGS=f4c7068f(1795x1010.jpg)
+
+====================================================================================================
+## CHILD 19: 玩家阅读z展板上右侧蓝色小票状“游戏操作键位指南”后，由图1出发，通过为自己画线寻找出口获得图中黄色星key，而后回到山路上跳跃前往图2海报，绘制路线从两纸交界处通往图3，在图3第二层获取key2后画线回到第一层，翻过墙面的线前往电脑中的图4。  id=25:142 visible=True
+[TEXT] 玩家阅读z展板上右侧蓝色小票状“游戏操作键位指南”后，由图1出发，通过为自己画线寻找出口获得图中  929x262 @(6936,7572)  TXT="玩家阅读z展板上右侧蓝色小票状“游戏操作键位指南”后，由图1出发，通过为自己画线寻找出口获得图中黄色星key，而后回到山路上跳跃前往图2海报，绘制路线从两纸交界处通往图3，在图3第二层获取key2后画线回到第一层，翻过墙…"
+
+====================================================================================================
+## CHILD 20: 玩家通过电脑中图4过度层前往摆放在墙角的图5转折层，画线寻找路径后于云朵中找到藏匿着的key3，前往图6，通过画线及平台跳跃通关。  id=25:143 visible=True
+[TEXT] 玩家通过电脑中图4过度层前往摆放在墙角的图5转折层，画线寻找路径后于云朵中找到藏匿着的key3，  913x173 @(9038,7578)  TXT="玩家通过电脑中图4过度层前往摆放在墙角的图5转折层，画线寻找路径后于云朵中找到藏匿着的key3，前往图6，通过画线及平台跳跃通关。"
+
+====================================================================================================
+## CHILD 21: Game Mechanics  id=25:144 visible=True
+[FRAME] Game Mechanics  4000x2000 @(13406,9124)
+  [FRAME] Group 30  982x1728 @(2036,181)
+    [FRAME] Group 26  982x1728 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  982x1728 @(0,0)
+      [TEXT] Game Flow 流程图  982x1728 @(0,0)  TXT="Game Flow / 流程图"
+  [FRAME] Group 31  883x1725.99072265625 @(3054,181)
+    [FRAME] Group 26  883x1725.99072265625 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  883x1725.99072265625 @(0,0)
+  [FRAME] Group 29  943x835.7989501953125 @(78,1068)
+    [FRAME] Group 26  943x835.7989501953125 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.7989501953125 @(0,0)
+      [TEXT] Narrative Setting  778x156 @(25,16)  TXT="Narrative Setting"
+  [FRAME] Group 32  2839x1539.0001220703125 @(1057,367)
+    [FRAME] Group 26  2839x1539.0001220703125 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.7989501953125 @(0,703)
+      [TEXT] Goals Hierarchy  714x102 @(40,744)  TXT="Goals Hierarchy"
+      [TEXT] Goals Hierarchy  800x102 @(2039,0)  TXT="Goals Hierarchy"
+  [FRAME] Group 30  943x835.6162109375 @(78,181)
+    [FRAME] Group 26  943x835.6162109375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.6162109375 @(0,0)
+      [ROUNDED_RECTANGLE] 6937d4693fc5f1b20d09fe1075c85ae 1  508x267 @(41,167)  IMGS=656f386e(2388x1668.png)
+      [ROUNDED_RECTANGLE] fb3cf3e1e28ae1002c7d5e63133ee45 1  445x311 @(471,508)  IMGS=831b403f(2388x1668.png)
+      [TEXT] Character Setting  821x184 @(0,5)  TXT="Character Setting"
+  [FRAME] Group 33  943x835.6162109375 @(1057,181)
+    [FRAME] Group 26  943x835.6162109375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.6162109375 @(0,0)
+      [TEXT] Camera Control  755x120 @(6,32)  TXT="Camera Control"
+  [TEXT] Born from a defeated 3D game developer, the 2D s  358x251 @(647,348)  TXT="Born from a defeated 3D game developer, the 2D stick figure sets out to save its maker. It chooses to expend i…"
+  [TEXT] A defeated game developer dwells inside his dim,  843x646 @(128,1238)  TXT="A defeated game developer dwells inside his dim, cramped room named "The Comfort Zone". He finally realizes he…"
+  [TEXT] Players explore the room in first-person 3D view  843x646 @(1097,326)  TXT="Players explore the room in first-person 3D view. Press Tab to take control of the 2D stick figure, switching …"
+  [TEXT] Short-term: Finish single-scene jumping levels t  843x423 @(1115,1292)  TXT="Short-term: Finish single-scene jumping levels to realize basic controls and art presentation. /  / Mid-term: …"
+  [TEXT] Whenever the 2D stick figure travels and expends  436x253 @(145,689)  TXT="Whenever the 2D stick figure travels and expends its lines, its form alters; segments of its body fade away li…"
+  [ROUNDED_RECTANGLE] 屏幕截图(833) 1  710x444 @(1174,546)  IMGS=f5d55fc8(2560x1600.png)
+  [ROUNDED_RECTANGLE] ff8a23287e4689652e26a1914b70475 1  729x1728 @(2162,181)  IMGS=2ee966c1(520x1260.png)
+
+====================================================================================================
+## CHILD 22: Game Mechanics  id=25:178 visible=True
+[FRAME] Game Mechanics  4000x2000 @(6804,9201)
+  [FRAME] Group 30  982x1728 @(2036,181)
+    [FRAME] Group 26  982x1728 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  982x1728 @(0,0)
+      [TEXT] Game Flow 流程图  982x1728 @(0,0)  TXT="Game Flow / 流程图"
+  [FRAME] Group 31  883x1725.99072265625 @(3054,183)
+    [FRAME] Group 26  883x1725.99072265625 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  883x1725.99072265625 @(0,0)
+  [FRAME] Group 29  943x835.7989501953125 @(78,1068)
+    [FRAME] Group 26  943x835.7989501953125 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.7989501953125 @(0,0)
+      [TEXT] Narrative Setting  778x156 @(16,19)  TXT="Narrative Setting"
+  [FRAME] Group 32  2856x1539.0001220703125 @(1040,370)
+    [FRAME] Group 26  2856x1539.0001220703125 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.7989501953125 @(17,703)
+      [TEXT] Goals Hierarchy  800x102 @(0,744)  TXT="Goals Hierarchy"
+      [TEXT] Goals Hierarchy  800x102 @(2056,0)  TXT="Goals Hierarchy"
+  [FRAME] Group 30  943x835.6162109375 @(78,181)
+    [FRAME] Group 26  943x835.6162109375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.6162109375 @(0,0)
+      [ROUNDED_RECTANGLE] 6937d4693fc5f1b20d09fe1075c85ae 1  508x267 @(41,167)  IMGS=656f386e(2388x1668.png)
+      [ROUNDED_RECTANGLE] fb3cf3e1e28ae1002c7d5e63133ee45 1  445x311 @(471,508)  IMGS=831b403f(2388x1668.png)
+      [TEXT] Character Setting  821x184 @(0,5)  TXT="Character Setting"
+  [FRAME] Group 33  943x835.6162109375 @(1057,186)
+    [FRAME] Group 26  943x835.6162109375 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  943x835.6162109375 @(0,0)
+      [TEXT] Camera Control  755x120 @(6,32)  TXT="Camera Control"
+  [TEXT] 由这个3D游戏失败者创造出来的2D小人，企图拯救ta的创造者，决定消耗自身的线条来帮助他走出“房  344x253 @(650,362)  TXT="由这个3D游戏失败者创造出来的2D小人，企图拯救ta的创造者，决定消耗自身的线条来帮助他走出“房间”"
+  [TEXT] 一个失败的游戏制作者待在自己名为“舒适圈”的阴暗逼仄房间内，他终于意识到自己应该离开当前困境，却  843x646 @(119,1270)  TXT="一个失败的游戏制作者待在自己名为“舒适圈”的阴暗逼仄房间内，他终于意识到自己应该离开当前困境，却发现由于内心的限制，他无法真正“离开”这座房间，房间即是他物理意义下的当前生活困境，也是他精神上的囚笼。而一个由他创造的，诞…"
+  [TEXT] 3D下第一视角可游览场景房间，tab切换操控2D小人后转为观察2D小人的第三视角，摄像机平行于所  843x646 @(1107,353)  TXT="3D下第一视角可游览场景房间，tab切换操控2D小人后转为观察2D小人的第三视角，摄像机平行于所有2D海报纸面，与小人同步移动旋转。"
+  [TEXT] 短期：完成小的单一场景跳跃关卡，确保基础操作技术及美术场景的呈现 中期：构建一个房间内的3D场景  843x646 @(1107,1270)  TXT="短期：完成小的单一场景跳跃关卡，确保基础操作技术及美术场景的呈现 /  / 中期：构建一个房间内的3D场景及背景，完成场景内多个小关卡的串联及游戏方式 /  / 长期：计划构建更多场景，将初始房间场景与多个多样化场景相串…"
+  [TEXT] 2D小人在行走消耗自身线条时，外观发生变化，他的身体部位逐渐减少  436x253 @(136,718)  TXT="2D小人在行走消耗自身线条时，外观发生变化，他的身体部位逐渐减少"
+  [ROUNDED_RECTANGLE] 屏幕截图(833) 1  710x444 @(1173,556)  IMGS=f5d55fc8(2560x1600.png)
+
+====================================================================================================
+## CHILD 23: 6fb4631450f09d5415e6677651a0230 1  id=25:211 visible=True
+[ROUNDED_RECTANGLE] 6fb4631450f09d5415e6677651a0230 1  982x1728 @(8840,9382)  IMGS=a761d370(2048x4096.jpg)
+
+====================================================================================================
+## CHILD 24: cd59ca32b12ae572dfe2bc55dc5cbe0 2  id=25:212 visible=True
+[ROUNDED_RECTANGLE] cd59ca32b12ae572dfe2bc55dc5cbe0 2  806x439 @(16497,9839)  IMGS=3b92936c(1024x558.jpg)
+
+====================================================================================================
+## CHILD 25: cd59ca32b12ae572dfe2bc55dc5cbe0 1  id=25:213 visible=True
+[ROUNDED_RECTANGLE] cd59ca32b12ae572dfe2bc55dc5cbe0 1  806x439 @(9894,9927)  IMGS=3b92936c(1024x558.jpg)
+
+====================================================================================================
+## CHILD 26: 13bf00e6342bc4ae2339d7c3383949a 2  id=25:214 visible=True
+[ROUNDED_RECTANGLE] 13bf00e6342bc4ae2339d7c3383949a 2  806x439 @(16500,10422)  IMGS=afe5310c(1024x558.jpg)
+
+====================================================================================================
+## CHILD 27: 13bf00e6342bc4ae2339d7c3383949a 1  id=25:215 visible=True
+[ROUNDED_RECTANGLE] 13bf00e6342bc4ae2339d7c3383949a 1  806x439 @(9897,10510)  IMGS=afe5310c(1024x558.jpg)
+
+====================================================================================================
+## CHILD 28: Level 01 Design  id=25:216 visible=True
+[FRAME] Level 01 Design  4000x2000 @(13417,11437)
+  [FRAME] Group 29  3785x1814 @(108,90)
+    [FRAME] Group 26  2294x1809 @(0,0)
+      [VECTOR] Rectangle 3  2294x1809 @(0,0)
+    [FRAME] Group 27  1438x1809 @(2347,5)
+      [VECTOR] Rectangle 3  1438x1809 @(0,0)
+  [VECTOR] Rectangle 4  1294x1611 @(2521,218)
+  [VECTOR] Rectangle 3  2124x1445 @(186,384)
+  [ROUNDED_RECTANGLE] 0f2e2a6f220f9fe0766eab0f63eaf6e 1  484x272 @(220,870)  IMGS=e0971938(1767x994.jpg)
+  [ROUNDED_RECTANGLE] 1cf3980c2762a82ea9a01e2feefc88d 1  594x371 @(1066,408)  IMGS=90fff0ae(800x500.jpg)
+  [ROUNDED_RECTANGLE] a9ad1fb15a705e79f315e3f1bd12c95 1  593x371 @(1673,408)  IMGS=c31f69b3(1280x800.jpg)
+  [TEXT] Art Production  934x144 @(145,146)  TXT="Art Production"
+  [TEXT] 3D Scene Sketching & Blockout  684x42 @(186,328)  TXT="3D Scene Sketching & Blockout"
+  [TEXT] 2D Texturing & Level Design  684x42 @(2472,146)  TXT="2D Texturing & Level Design"
+  [TEXT] Sketching  151x30 @(269,784)  TXT="Sketching"
+  [TEXT] Asset preparation  224x22 @(653,788)  TXT="Asset preparation"
+  [TEXT] Scene construction process  332x20 @(1494,789)  TXT="Scene construction process"
+  [TEXT] Level Design & Texture Sketches  419x20 @(2959,664)  TXT="Level Design & Texture Sketches"
+  [TEXT] Partial Game Texture Showcase  419x20 @(2965,1353)  TXT="Partial Game Texture Showcase"
+  [TEXT] Texture and 3D Scene Integration & Level Layout   732x46 @(2858,1748)  TXT="Texture and 3D Scene Integration & Level Layout Showcase"
+  [ROUNDED_RECTANGLE] a947a9a2022cb024233cae30bd113d8 1  259x371 @(215,408)  IMGS=686dd772(1668x2388.png)
+  [ROUNDED_RECTANGLE] 屏幕截图 2026-07-30 155936 1  251x179 @(497,408)  IMGS=756642b6(1696x887.png)
+  [FRAME] Group 23  2954.44140625x729 @(793,600)
+    [ROUNDED_RECTANGLE] 屏幕截图 2026-07-30 155936 1  250.4413604736328x179.00001525878906 @(0,0)  IMGS=756642b6(1696x887.png)
+    [ROUNDED_RECTANGLE] cd258a6351037537871776b37b2d26f 2  487x245 @(1775,121)  IMGS=7b7d82bb(1734x871.jpg)
+    [ROUNDED_RECTANGLE] 3c8f514d0aa184f72ce241c5121840c 1  221x346 @(1775,383)  IMGS=35271235(736x1154.png)
+    [ROUNDED_RECTANGLE] f7874f7a39751a371e26ffc0579e972 1  279x604 @(2675,121)  IMGS=57668e3d(1079x2340.jpg)
+    [ROUNDED_RECTANGLE] 6085f640db9cd6a867e75d89575b510 2  245x346 @(2018,383)  IMGS=9f12d79f(576x814.jpg)
+  [ROUNDED_RECTANGLE] 屏幕截图(730) 4  287x179 @(756,408)  IMGS=c409d309(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(727) 4  286x179 @(497,600)  IMGS=2481bf1d(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(741) 2  484x272 @(748,870)  IMGS=b1647c51(2560x1600.png)
+  [ROUNDED_RECTANGLE] 6b1114186c5da824980da8ab7d3e590 1  484x272 @(1268,870)  IMGS=c3ba9317(1743x980.jpg)
+  [ROUNDED_RECTANGLE] 01abe95c45530a6a158d8096ea7202b 1  483x272 @(1788,870)  IMGS=4c96b7c0(1637x921.jpg)
+  [ROUNDED_RECTANGLE] 222 1  527x253 @(215,1233)  IMGS=5e3ff977(1920x921.png)
+  [ROUNDED_RECTANGLE] 111 1  527x253 @(215,1495)  IMGS=1ffd5df9(1920x921.png)
+  [ROUNDED_RECTANGLE] 2 78  527x253 @(756,1233)  IMGS=2cfca1bb(1920x921.png)
+  [ROUNDED_RECTANGLE] 3 2  527x253 @(1297,1233)  IMGS=b642cd2e(1920x921.png)
+  [ROUNDED_RECTANGLE] 894b84446d1bb53ae6b8424b7075293 1  527x253 @(756,1495)  IMGS=1cd4b48a(3637x2727.jpg)
+  [ROUNDED_RECTANGLE] 8dc4ee8d8cfce98a33dbeba46ce781e 2  527x253 @(1297,1495)  IMGS=2b1c04b3(3542x2656.jpg)
+  [ROUNDED_RECTANGLE] 屏幕截图(748) 4  404x253 @(1872,1233)  IMGS=f43c2e55(2560x1600.png)
+  [ROUNDED_RECTANGLE] image 22  404x252 @(1872,1496)  IMGS=85999341(2560x1600.png)
+  [ROUNDED_RECTANGLE] b79209979931d83f13669849f4caf0e 1  259x371 @(2568,269)  IMGS=7702a506(1668x2388.png)
+  [ROUNDED_RECTANGLE] dd7434de9c38131a52f8ee31f0df9c5 1  346x174 @(2852,269)  IMGS=75000caf(1734x871.jpg)
+  [ROUNDED_RECTANGLE] bc92f5715c4a8a14d2f363806aaf04e 1  346x173 @(2852,467)  IMGS=af8bcb5c(200x100.jpg)
+  [ROUNDED_RECTANGLE] 743bc5295430f5af5fb6509b0e96923 1  262x371 @(3223,269)  IMGS=b32ac8a2(576x814.jpg)
+  [ROUNDED_RECTANGLE] ab749e500e0e4c310afc843725e4bbc 1  237x371 @(3510,269)  IMGS=f0ecb4e4(736x1154.jpg)
+  [ROUNDED_RECTANGLE] ee7ea053af21e50766d72fe2a15d1f4 2  656x315 @(2564,1420)  IMGS=ddc49ee0(1920x921.png)
+  [ROUNDED_RECTANGLE] 535face8af053aa46d6c1e0f3a91b9a 3  251x141 @(3245,1420)  IMGS=f4c7068f(1795x1010.jpg)
+  [ROUNDED_RECTANGLE] 1874e31a115fdcf70944694ae15fa5e 2  251x141 @(3521,1420)  IMGS=357c7f78(1809x1018.jpg)
+  [ROUNDED_RECTANGLE] 4006d432cd14ede59aaf151889fa1f9 3  251x141 @(3521,1594)  IMGS=68182fe8(1795x1010.jpg)
+
+====================================================================================================
+## CHILD 29: Level 01 Design  id=25:266 visible=True
+[FRAME] Level 01 Design  4000x2000 @(6790,11501)
+  [FRAME] Group 29  3785x1814 @(108,90)
+    [FRAME] Group 26  2294x1809 @(0,0)
+      [VECTOR] Rectangle 3  2294x1809 @(0,0)
+    [FRAME] Group 27  1438x1809 @(2347,5)
+      [VECTOR] Rectangle 3  1438x1809 @(0,0)
+  [VECTOR] Rectangle 4  1294x1611 @(2521,218)
+  [VECTOR] Rectangle 3  2124x1445 @(186,384)
+  [ROUNDED_RECTANGLE] 0f2e2a6f220f9fe0766eab0f63eaf6e 1  484x272 @(220,870)  IMGS=e0971938(1767x994.jpg)
+  [ROUNDED_RECTANGLE] 1cf3980c2762a82ea9a01e2feefc88d 1  594x371 @(1066,408)  IMGS=90fff0ae(800x500.jpg)
+  [ROUNDED_RECTANGLE] a9ad1fb15a705e79f315e3f1bd12c95 1  593x371 @(1673,408)  IMGS=c31f69b3(1280x800.jpg)
+  [TEXT] Art Production  934x144 @(145,146)  TXT="Art Production"
+  [TEXT] 3D Scene Sketching & Blockout  684x42 @(186,328)  TXT="3D Scene Sketching & Blockout"
+  [TEXT] 2D Texturing & Level Design  684x42 @(2472,146)  TXT="2D Texturing & Level Design"
+  [TEXT] Sketching  151x30 @(269,784)  TXT="Sketching"
+  [TEXT] Asset preparation  224x22 @(653,788)  TXT="Asset preparation"
+  [TEXT] Scene construction process  332x20 @(1494,789)  TXT="Scene construction process"
+  [TEXT] Level Design & Texture Sketches  419x20 @(2959,664)  TXT="Level Design & Texture Sketches"
+  [TEXT] Partial Game Texture Showcase  419x20 @(2965,1353)  TXT="Partial Game Texture Showcase"
+  [TEXT] Texture and 3D Scene Integration & Level Layout   732x46 @(2858,1748)  TXT="Texture and 3D Scene Integration & Level Layout Showcase"
+  [ROUNDED_RECTANGLE] a947a9a2022cb024233cae30bd113d8 1  259x371 @(215,408)  IMGS=686dd772(1668x2388.png)
+  [ROUNDED_RECTANGLE] 屏幕截图 2026-07-30 155936 1  251x179 @(497,408)  IMGS=756642b6(1696x887.png)
+  [FRAME] Group 23  2954.44140625x729 @(793,600)
+    [ROUNDED_RECTANGLE] 屏幕截图 2026-07-30 155936 1  250.4413604736328x179.00001525878906 @(0,0)  IMGS=756642b6(1696x887.png)
+    [ROUNDED_RECTANGLE] cd258a6351037537871776b37b2d26f 2  487x245 @(1775,121)  IMGS=7b7d82bb(1734x871.jpg)
+    [ROUNDED_RECTANGLE] 3c8f514d0aa184f72ce241c5121840c 1  221x346 @(1775,383)  IMGS=35271235(736x1154.png)
+    [ROUNDED_RECTANGLE] f7874f7a39751a371e26ffc0579e972 1  279x604 @(2675,121)  IMGS=57668e3d(1079x2340.jpg)
+    [ROUNDED_RECTANGLE] 6085f640db9cd6a867e75d89575b510 2  245x346 @(2018,383)  IMGS=9f12d79f(576x814.jpg)
+  [ROUNDED_RECTANGLE] 屏幕截图(730) 4  287x179 @(756,408)  IMGS=c409d309(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(727) 4  286x179 @(497,600)  IMGS=2481bf1d(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(741) 2  484x272 @(748,870)  IMGS=b1647c51(2560x1600.png)
+  [ROUNDED_RECTANGLE] 6b1114186c5da824980da8ab7d3e590 1  484x272 @(1268,870)  IMGS=c3ba9317(1743x980.jpg)
+  [ROUNDED_RECTANGLE] 01abe95c45530a6a158d8096ea7202b 1  483x272 @(1788,870)  IMGS=4c96b7c0(1637x921.jpg)
+  [ROUNDED_RECTANGLE] 222 1  527x253 @(215,1233)  IMGS=5e3ff977(1920x921.png)
+  [ROUNDED_RECTANGLE] 111 1  527x253 @(215,1495)  IMGS=1ffd5df9(1920x921.png)
+  [ROUNDED_RECTANGLE] 2 78  527x253 @(756,1233)  IMGS=2cfca1bb(1920x921.png)
+  [ROUNDED_RECTANGLE] 3 2  527x253 @(1297,1233)  IMGS=b642cd2e(1920x921.png)
+  [ROUNDED_RECTANGLE] 894b84446d1bb53ae6b8424b7075293 1  527x253 @(756,1495)  IMGS=1cd4b48a(3637x2727.jpg)
+  [ROUNDED_RECTANGLE] 8dc4ee8d8cfce98a33dbeba46ce781e 2  527x253 @(1297,1495)  IMGS=2b1c04b3(3542x2656.jpg)
+  [ROUNDED_RECTANGLE] 屏幕截图(748) 4  404x253 @(1872,1233)  IMGS=f43c2e55(2560x1600.png)
+  [ROUNDED_RECTANGLE] image 22  404x252 @(1872,1496)  IMGS=85999341(2560x1600.png)
+  [ROUNDED_RECTANGLE] b79209979931d83f13669849f4caf0e 1  259x371 @(2568,269)  IMGS=7702a506(1668x2388.png)
+  [ROUNDED_RECTANGLE] dd7434de9c38131a52f8ee31f0df9c5 1  346x174 @(2852,269)  IMGS=75000caf(1734x871.jpg)
+  [ROUNDED_RECTANGLE] bc92f5715c4a8a14d2f363806aaf04e 1  346x173 @(2852,467)  IMGS=af8bcb5c(200x100.jpg)
+  [ROUNDED_RECTANGLE] 743bc5295430f5af5fb6509b0e96923 1  262x371 @(3223,269)  IMGS=b32ac8a2(576x814.jpg)
+  [ROUNDED_RECTANGLE] ab749e500e0e4c310afc843725e4bbc 1  237x371 @(3510,269)  IMGS=f0ecb4e4(736x1154.jpg)
+  [ROUNDED_RECTANGLE] ee7ea053af21e50766d72fe2a15d1f4 2  656x315 @(2564,1420)  IMGS=ddc49ee0(1920x921.png)
+  [ROUNDED_RECTANGLE] 535face8af053aa46d6c1e0f3a91b9a 3  251x141 @(3245,1420)  IMGS=f4c7068f(1795x1010.jpg)
+  [ROUNDED_RECTANGLE] 1874e31a115fdcf70944694ae15fa5e 2  251x141 @(3521,1420)  IMGS=357c7f78(1809x1018.jpg)
+  [ROUNDED_RECTANGLE] 4006d432cd14ede59aaf151889fa1f9 3  251x141 @(3521,1594)  IMGS=68182fe8(1795x1010.jpg)
+
+====================================================================================================
+## CHILD 30: f06e4d379d5fdc555b5f3e86ee1e77a 2  id=25:316 visible=True
+[ROUNDED_RECTANGLE] f06e4d379d5fdc555b5f3e86ee1e77a 2  304x608 @(16521,12154)  IMGS=1fbab245(2048x4096.jpg)
+
+====================================================================================================
+## CHILD 31: f06e4d379d5fdc555b5f3e86ee1e77a 1  id=25:317 visible=True
+[ROUNDED_RECTANGLE] f06e4d379d5fdc555b5f3e86ee1e77a 1  304x608 @(9894,12218)  IMGS=1fbab245(2048x4096.jpg)
+
+====================================================================================================
+## CHILD 32: 2e9a1b0ba5af6cb780d8bbfd3b749af 3  id=25:318 visible=True
+[ROUNDED_RECTANGLE] 2e9a1b0ba5af6cb780d8bbfd3b749af 3  251x141 @(16662,13031)  IMGS=19c7077d(1823x1025.jpg)
+
+====================================================================================================
+## CHILD 33: 2e9a1b0ba5af6cb780d8bbfd3b749af 2  id=25:319 visible=True
+[ROUNDED_RECTANGLE] 2e9a1b0ba5af6cb780d8bbfd3b749af 2  251x141 @(10035,13095)  IMGS=19c7077d(1823x1025.jpg)
+
+====================================================================================================
+## CHILD 34: Scene Showcase  id=25:320 visible=True
+[TEXT] Scene Showcase  177x28 @(14372,13200)  TXT="Scene Showcase"
+
+====================================================================================================
+## CHILD 35: Unity In-Engine Showcase  id=25:321 visible=True
+[TEXT] Unity In-Engine Showcase  279x28 @(15345,13200)  TXT="Unity In-Engine Showcase"
+
+====================================================================================================
+## CHILD 36: Scene Showcase  id=25:322 visible=True
+[TEXT] Scene Showcase  177x28 @(7745,13264)  TXT="Scene Showcase"
+
+====================================================================================================
+## CHILD 37: Unity In-Engine Showcase  id=25:323 visible=True
+[TEXT] Unity In-Engine Showcase  279x28 @(8718,13264)  TXT="Unity In-Engine Showcase"
+
+====================================================================================================
+## CHILD 38: Art Creation Display  id=25:324 visible=True
+[FRAME] Art Creation Display  4000x2000 @(6804,13801)
+  [FRAME] Group 9  1977x1322 @(76,59)
+    [ROUNDED_RECTANGLE] Rectangle 3  1977x1322 @(0,0)
+  [FRAME] Group 16  589x1852 @(2100,59)
+    [ROUNDED_RECTANGLE] Rectangle 3  589x1852 @(0,0)
+  [FRAME] Group 17  1186x1852 @(2736,59)
+    [ROUNDED_RECTANGLE] Rectangle 3  1186x1852 @(0,0)
+  [ROUNDED_RECTANGLE] Rectangle 3  706x515 @(1263,259)
+  [ROUNDED_RECTANGLE] Rectangle 4  706x515 @(158,808)
+  [FRAME] Group 15  1074x624 @(158,259)
+    [TEXT] Creation Process Documentation  1069.5579833984375x624 @(0,0)  TXT="Creation Process Documentation"
+    [ROUNDED_RECTANGLE] 1 12  1074x515 @(0,0)  IMGS=3e03d8e6(1920x921.png)
+  [ROUNDED_RECTANGLE] 3 1  1074x515 @(895,808)  IMGS=b642cd2e(1920x921.png)
+  [TEXT] 设计了阴暗逼仄的房间，工作室与住所等生活场景均在一起，杂乱且无窗的房间及昏暗破旧的灯光和设施，以  612x622 @(1322,323)  TXT="设计了阴暗逼仄的房间，工作室与住所等生活场景均在一起，杂乱且无窗的房间及昏暗破旧的灯光和设施，以丰富三维“游戏创作失败者”的形象，墙上各类游戏海报反应角色的喜好及热爱和现状，糟糕的置景意在引发玩家“逃离”的想法，与操控2…"
+  [TEXT] 场景内放置了多个与“线”类相关的游戏及动漫海报，如“line rider”“stone free  612x622 @(221,868)  TXT="场景内放置了多个与“线”类相关的游戏及动漫海报，如“line rider”“stone free”，暗示消耗2D小人身体资源以前进的游戏玩法。设计了 多个像素画场景，借鉴了马里奥中最经典的2D像素风平台跳跃类游戏玩法。局…"
+  [TEXT] Design Concept  934x144 @(144,85)  TXT="Design Concept"
+  [ROUNDED_RECTANGLE] Rectangle 2  1977x490 @(76,1421)
+  [TEXT] Milestone  456x87 @(144,1452)  TXT="Milestone"
+  [TEXT] 7.17 . 头脑风暴后确立游戏整体风格及核心玩法 7.18. 丰富拓展背景及游戏整体基调，核定  1898x333 @(158,1573)  TXT="7.17 .  头脑风暴后确立游戏整体风格及核心玩法 / 7.18.   丰富拓展背景及游戏整体基调，核定主要美术风格及角色设定，整体场景建模及资产准备完毕 / 7.20.   白模场景搭建完毕 / 7.21.    场…"
+  [ROUNDED_RECTANGLE] 屏幕截图(748) 1  505x316 @(2142,1381)  IMGS=f43c2e55(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(730) 1  506x316 @(2143,531)  IMGS=c409d309(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(727) 1  505x315 @(2143,107)  IMGS=2481bf1d(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(741) 1  505x316 @(2142,956)  IMGS=b1647c51(2560x1600.png)
+  [FRAME] Group 34  1141x1751 @(2736,101)
+    [FRAME] Group 26  1141x1751 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1096x689 @(45,166)
+      [ROUNDED_RECTANGLE] Rectangle 4  1096x815 @(45,936)
+      [TEXT] Guidance Design  1064x188 @(0,0)  TXT="Guidance Design"
+  [FRAME] Group 26  956.3621826171875x524 @(2846,339)
+    [ROUNDED_RECTANGLE] cfd084bfa37962128ca14d0f63a2a51 1  956.3621826171875x524 @(0,0)  IMGS=4fa92312(2251x1234.png)
+  [TEXT] Description of Level Design  1592x286 @(2431,1062)  TXT="Description of / Level Design"
+  [TEXT] 不同颜色线条代表原设计中规划玩家闯关动向的不同路径方案，红线代表设计碰撞体“地面可踩”部位，加设  993x568 @(2827,1403)  TXT="不同颜色线条代表原设计中规划玩家闯关动向的不同路径方案，红线代表设计碰撞体“地面可踩”部位，加设了钥匙位置，以及规划了获取钥匙后完整的通关路径 / 引导处设计了游戏开始视角固定，以吸引玩家注意力，将核心关卡放置与视觉中心…"
+  [TEXT] 模型工作流程展示  354x66 @(2218,1745)  TXT="模型工作流程展示"
+
+====================================================================================================
+## CHILD 39: Art Creation Display  id=25:357 visible=True
+[FRAME] Art Creation Display  4000x2000 @(13417,13801)
+  [FRAME] Group 9  1977x1322 @(76,59)
+    [ROUNDED_RECTANGLE] Rectangle 3  1977x1322 @(0,0)
+  [FRAME] Group 16  589x1852 @(2100,59)
+    [ROUNDED_RECTANGLE] Rectangle 3  589x1852 @(0,0)
+  [FRAME] Group 17  1186x1852 @(2736,59)
+    [ROUNDED_RECTANGLE] Rectangle 3  1186x1852 @(0,0)
+  [ROUNDED_RECTANGLE] Rectangle 3  706x515 @(1263,259)
+  [ROUNDED_RECTANGLE] Rectangle 4  706x515 @(158,808)
+  [FRAME] Group 15  1074x624 @(158,259)
+    [TEXT] Creation Process Documentation  1069.5579833984375x624 @(0,0)  TXT="Creation Process Documentation"
+    [ROUNDED_RECTANGLE] 1 12  1074x515 @(0,0)  IMGS=3e03d8e6(1920x921.png)
+  [ROUNDED_RECTANGLE] 3 1  1074x515 @(895,808)  IMGS=b642cd2e(1920x921.png)
+  [TEXT] The scene features a dim, cramped room that comb  624x453 @(1304,293)  TXT="The scene features a dim, cramped room that combines a living space and a workspace. The windowless, cluttered…"
+  [TEXT] Multiple line-themed game and anime posters, inc  614x442 @(205,849)  TXT="Multiple line-themed game and anime posters, including Line Rider and Stone Free, are placed within the scene.…"
+  [TEXT] Design Concept  934x144 @(144,85)  TXT="Design Concept"
+  [ROUNDED_RECTANGLE] Rectangle 2  1977x490 @(76,1421)
+  [TEXT] Milestone  456x87 @(144,1452)  TXT="Milestone"
+  [TEXT] July 17: Established the overall art style and c  1895x260 @(158,1588)  TXT="July 17: Established the overall art style and core gameplay through brainstorming. / July 18: Expanded the ga…"
+  [ROUNDED_RECTANGLE] 屏幕截图(748) 1  505x316 @(2142,1381)  IMGS=f43c2e55(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(730) 1  506x316 @(2143,531)  IMGS=c409d309(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(727) 1  505x315 @(2143,107)  IMGS=2481bf1d(2560x1600.png)
+  [ROUNDED_RECTANGLE] 屏幕截图(741) 1  505x316 @(2142,956)  IMGS=b1647c51(2560x1600.png)
+  [FRAME] Group 34  1141x1751 @(2736,101)
+    [FRAME] Group 26  1141x1751 @(0,0)
+      [ROUNDED_RECTANGLE] Rectangle 3  1096x689 @(45,166)
+      [ROUNDED_RECTANGLE] Rectangle 4  1096x815 @(45,936)
+      [TEXT] Guidance Design  1064x188 @(0,0)  TXT="Guidance Design"
+  [FRAME] Group 26  956.3621826171875x524 @(2846,339)
+    [ROUNDED_RECTANGLE] cfd084bfa37962128ca14d0f63a2a51 1  956.3621826171875x524 @(0,0)  IMGS=4fa92312(2251x1234.png)
+  [TEXT] Description of Level Design  1592x286 @(2431,1062)  TXT="Description of / Level Design"
+  [TEXT] Different colored lines mark alternative player   993x408 @(2827,1403)  TXT="Different colored lines mark alternative player traversal routes planned in the original level design. The red…"
+  [TEXT] Model Workflow Showcase  441x55 @(2174,1730)  TXT="Model Workflow Showcase"
+
+====================================================================================================
+## CHILD 40: Playtest & Feedback, Future Plan  id=25:390 visible=True
+[FRAME] Playtest & Feedback, Future Plan  4000x2000 @(6804,16101)
+  [FRAME] Group 9  1412x1944 @(2509,28)
+    [ROUNDED_RECTANGLE] Rectangle 2  1412x1944 @(0,0)
+  [FRAME] Group 10  2403x1944 @(31,28)
+    [ROUNDED_RECTANGLE] Rectangle 2  2403x1944 @(0,0)
+  [FRAME] Group 6  1178x715.8885498046875 @(53,1028)
+    [ROUNDED_RECTANGLE] Rectangle 2  1178x715.8885498046875 @(0,0)
+    [TEXT] Playtest Photo 测试照片  1178x715.8885498046875 @(0,0)  TXT="Playtest Photo / 测试照片"
+  [ROUNDED_RECTANGLE] Rectangle 5  2218x1668 @(122,251)
+  [TEXT] Feedback:游戏玩法较为新颖，但关卡完整度欠缺 Update:完善了关卡完整度及音效、视觉  985x179 @(1273,910)  TXT="Feedback:游戏玩法较为新颖，但关卡完整度欠缺 / Update:完善了关卡完整度及音效、视觉表现 / "
+  [TEXT] Feedback:游戏完整度仍需提升，2D小人的视觉展示换用2D平面模式比3D火柴人视效更好 U  985x200 @(1276,1729)  TXT="Feedback:游戏完整度仍需提升，2D小人的视觉展示换用2D平面模式比3D火柴人视效更好 /  Update:将场景内所有有弯曲度的关卡海报美术形式转为平面，便于攻克2D投影技术难题，将小人形象换为2Ds视觉效果 /…"
+  [ROUNDED_RECTANGLE] 1956ebe1799d39bb57c3639ea455034 1  981x596 @(203,314)  IMGS=286faf2e(4096x2304.jpg)
+  [ROUNDED_RECTANGLE] c8284ee1d7aa8c400772ee365e205e4 1  577x462 @(2608,251)  IMGS=18f83e11(770x616.jpg)
+  [ROUNDED_RECTANGLE] 780e26e2c80e5a204a7f66a8fdfd0ed 1  577x461 @(2608,823)  IMGS=97668eb1(720x576.jpg)
+  [ROUNDED_RECTANGLE] image 21  492x1600 @(3289,251)  IMGS=b5aedf8d(311x1012.png)
+  [ROUNDED_RECTANGLE] 1a46dead499d54c9b6faff8171c0de7 1  570x456 @(2615,1395)  IMGS=a9ccccf7(1348x1078.jpg)
+  [ROUNDED_RECTANGLE] c3353a8c64ca99a29c8d33b8a547fca 1  981x596 @(1273,314)  IMGS=03f1dec6(4096x3072.jpg)
+  [TEXT] Feedback:关卡引导性欠缺，场景视觉操作及核心玩法引导性弱 Update:改变了主关卡的视  989x275 @(203,890)  TXT="Feedback:关卡引导性欠缺，场景视觉操作及核心玩法引导性弱 / Update:改变了主关卡的视觉呈现形式，将所有需经过的关卡改为风格化线稿效果呈现 / "
+  [TEXT] Feedback:目前角色操作的流畅度和反馈感仍有提升空间，部分 操作可能让玩家感到不够顺手 U  988x179 @(199,1729)  TXT="Feedback:目前角色操作的流畅度和反馈感仍有提升空间，部分        操作可能让玩家感到不够顺手 / Update:优化场景内物体“卡脚”逻辑，角色移动、跳跃与交互的手感 / "
+  [TEXT] Playtesting feedbacks&Updates  2451x223 @(-197,28)  TXT="Playtesting feedbacks&Updates"
+  [TEXT] Project Screenshots  1251x210 @(2509,41)  TXT="Project Screenshots"
+  [ROUNDED_RECTANGLE] 021b1039faec4a00470f6d7f509454c 1  981x596 @(203,1097)  IMGS=96756a09(1707x1280.jpg)
+  [ROUNDED_RECTANGLE] 1737514b1237ebc17a054e59c33f532 1  981x597 @(1273,1096)  IMGS=8d2f169b(4032x3024.jpg)
+  [TEXT] 材质项目管理展示  321x99 @(2736,1284)  TXT="材质项目管理展示"
+  [TEXT] 资产项目管理展示  321x99 @(2739,712)  TXT="资产项目管理展示"
+  [TEXT] 贴图UV项目管理展示  354x104 @(2723,1841)  TXT="贴图UV项目管理展示"
+  [TEXT] 工程文件项目内容管理展示  446x97 @(3312,1845)  TXT="工程文件项目内容管理展示"
+
+====================================================================================================
+## CHILD 41: Playtest & Feedback, Future Plan  id=25:417 visible=True
+[FRAME] Playtest & Feedback, Future Plan  4000x2000 @(13417,16101)
+  [FRAME] Group 9  1412x1944 @(2509,28)
+    [ROUNDED_RECTANGLE] Rectangle 2  1412x1944 @(0,0)
+  [FRAME] Group 10  2403x1944 @(31,28)
+    [ROUNDED_RECTANGLE] Rectangle 2  2403x1944 @(0,0)
+  [FRAME] Group 6  1178x715.8885498046875 @(53,1028)
+    [ROUNDED_RECTANGLE] Rectangle 2  1178x715.8885498046875 @(0,0)
+    [TEXT] Playtest Photo 测试照片  1178x715.8885498046875 @(0,0)  TXT="Playtest Photo / 测试照片"
+  [ROUNDED_RECTANGLE] Rectangle 5  2218x1688 @(122,251)
+  [TEXT] Feedback: The gameplay features innovative mecha  985x179 @(1273,931)  TXT="Feedback: The gameplay features innovative mechanics, yet the overall level completeness is lacking. / Update:…"
+  [TEXT] Feedback: The game needs further polish. A flat   985x200 @(1269,1729)  TXT="Feedback: The game needs further polish. A flat 2D visual for the character works better than the 3D stick-fig…"
+  [ROUNDED_RECTANGLE] 1956ebe1799d39bb57c3639ea455034 1  981x596 @(203,314)  IMGS=286faf2e(4096x2304.jpg)
+  [ROUNDED_RECTANGLE] c8284ee1d7aa8c400772ee365e205e4 1  577x462 @(2608,251)  IMGS=18f83e11(770x616.jpg)
+  [ROUNDED_RECTANGLE] 780e26e2c80e5a204a7f66a8fdfd0ed 1  577x461 @(2608,823)  IMGS=97668eb1(720x576.jpg)
+  [ROUNDED_RECTANGLE] image 21  492x1600 @(3289,251)  IMGS=b5aedf8d(311x1012.png)
+  [ROUNDED_RECTANGLE] 1a46dead499d54c9b6faff8171c0de7 1  570x456 @(2615,1395)  IMGS=a9ccccf7(1348x1078.jpg)
+  [ROUNDED_RECTANGLE] c3353a8c64ca99a29c8d33b8a547fca 1  981x596 @(1273,314)  IMGS=03f1dec6(4096x3072.jpg)
+  [TEXT] Feedback: The level guidance is insufficient, wi  989x275 @(203,864)  TXT="Feedback: The level guidance is insufficient, with weak visual cues for scene interaction and core gameplay. /…"
+  [TEXT] Feedback: Character movement lacks smoothness an  988x179 @(201,1721)  TXT="Feedback: Character movement lacks smoothness and feedback; certain controls feel awkward. / Update: Resolved …"
+  [TEXT] Playtesting feedbacks&Updates  2451x223 @(-197,28)  TXT="Playtesting feedbacks&Updates"
+  [TEXT] Project Screenshots  1251x210 @(2509,41)  TXT="Project Screenshots"
+  [ROUNDED_RECTANGLE] 021b1039faec4a00470f6d7f509454c 1  981x596 @(203,1125)  IMGS=96756a09(1707x1280.jpg)
+  [ROUNDED_RECTANGLE] 1737514b1237ebc17a054e59c33f532 1  981x597 @(1273,1124)  IMGS=8d2f169b(4032x3024.jpg)
+  [TEXT] Material Management Showcase  540x46 @(2630,1295)  TXT="Material Management Showcase"
+  [TEXT] Texture & UV Management Showcase  625x49 @(2584,1865)  TXT="Texture & UV Management Showcase"
+  [TEXT] Project File Management Showcase  609x43 @(3255,1868)  TXT="Project File Management Showcase"
+
+====================================================================================================
+## CHILD 42: Scene Iteration  id=25:443 visible=True
+[TEXT] Scene Iteration  162x28 @(8044,6614)  TXT="Scene Iteration"
+
+====================================================================================================
+## CHILD 43: Asset Management Showcase  id=25:444 visible=True
+[TEXT] Asset Management Showcase  477x43 @(15685,12890)  TXT="Asset Management Showcase"
