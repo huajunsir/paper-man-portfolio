@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper Man — Game Design Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Kameron:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-CYhApSN_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cgh34nS8.css">
+</head>
+<body>
+
+<!-- background music -->
+<audio id="bgm" src="assets/paperman-main-music.mp3" loop preload="metadata"></audio>
+<button id="bgmToggle" class="muted" aria-label="播放背景音乐" title="播放背景音乐">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 3L9.91 5.09 12 7.18V3z"/></svg>
+</button>
+
+<!-- nav -->
+<nav class="fixed top-0 inset-x-0 z-50 border-b border-[var(--line)]" style="background:rgba(23,19,16,.92); backdrop-filter:blur(10px)">
+  <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
+    <a href="#cover" class="disp font-bold text-lg tracking-widest" style="color:var(--amber)">PAPER MAN</a>
+    <div class="hidden lg:flex gap-7">
+      <a class="navlink" href="#settings" data-i18n="nav.settings"></a>
+      <a class="navlink" href="#iteration" data-i18n="nav.iteration"></a>
+      <a class="navlink" href="#mechanics" data-i18n="nav.mechanics"></a>
+      <a class="navlink" href="#level" data-i18n="nav.level"></a>
+      <a class="navlink" href="#art" data-i18n="nav.art"></a>
+      <a class="navlink" href="#playtest" data-i18n="nav.playtest"></a>
+    </div>
+    <button class="langbtn" id="langBtn">中文</button>
+  </div>
+</nav>
+
+<div id="dots"></div>
+<div id="lightbox"><img id="lbImg" src="" alt=""><p id="lbCap"></p></div>
+<div id="videobox"><span id="vbClose">✕</span><video id="vbVideo" controls playsinline preload="none" src="assets/paperman-intro.mp4"></video></div>
+
+<!-- ═══ 00 cover ═══ -->
+<header id="cover" class="relative min-h-[94vh] flex items-end overflow-hidden">
+  <img src="assets/img/cover/cover-room.webp" alt="Paper Man" id="heroImg" class="absolute inset-0 w-full h-full object-cover will-change-transform">
+  <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(23,19,16,.55),rgba(23,19,16,.28) 45%,rgba(23,19,16,.95) 90%)"></div>
+  <div class="absolute inset-0" style="background:linear-gradient(90deg,rgba(23,19,16,.82),transparent 65%)"></div>
+
+  <div class="vlabel" aria-hidden="true">2D–3D PUZZLE PLATFORMER · CASE STUDY · 2026</div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-6 pb-16 pt-40 w-full">
+    <p class="eyebrow reveal" data-i18n="c.cover.eyebrow"></p>
+    <h1 id="heroTitle" class="disp font-bold leading-[1.02] mt-5" style="font-size:clamp(3.4rem,10vw,7.5rem)"></h1>
+    <p class="serif text-2xl md:text-3xl mt-7 max-w-2xl leading-relaxed reveal" style="color:var(--amber-hi)" data-i18n="c.cover.lead"></p>
+    <p class="mt-4 max-w-xl text-sm leading-relaxed reveal" style="color:var(--muted)" data-i18n="c.cover.body0"></p>
+    <div class="mt-7 flex flex-wrap items-center gap-3 reveal">
+      <img src="assets/img/cover/cover-tool-unity.webp" alt="Unity" class="h-7 rounded-sm opacity-80">
+      <img src="assets/img/cover/cover-tool-blender.webp" alt="Blender" class="h-7 rounded-sm opacity-80">
+    </div>
+    <div class="mt-9 flex flex-wrap gap-4 reveal">
+      <span class="btn btn-primary" data-i18n-title="cta.playHint"><span data-i18n="cta.play"></span><span class="text-xs font-normal opacity-70" data-i18n="cta.playNote"></span></span>
+      <span class="btn btn-ghost" id="videoBtn" data-i18n-title="cta.videoHint"><span data-i18n="cta.video"></span><span class="text-xs font-normal opacity-60" data-i18n="cta.videoNote"></span></span>
+    </div>
+    <div class="mt-10 reveal"><span class="footnote animate-pulse" data-i18n="cta.scroll"></span></div>
+  </div>
+</header>
+
+<!-- info strip -->
+<div class="border-y border-[var(--line)]" style="background:var(--bg2)">
+  <div class="max-w-6xl mx-auto px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+    <div><p class="footnote mb-1" data-i18n="info.dateL"></p><p class="font-medium" data-i18n="info.dateV"></p></div>
+    <div><p class="footnote mb-1" data-i18n="info.teamL"></p><p class="font-medium" data-i18n="meta.team"></p></div>
+    <div><p class="footnote mb-1" data-i18n="info.genreL"></p><p class="font-medium" data-i18n="info.genreV"></p></div>
+    <div><p class="footnote mb-1" data-i18n="info.techL"></p><p class="font-medium">Unity · Blender · Figma</p></div>
+  </div>
+</div>
+
+<main class="max-w-6xl mx-auto">
+
+<!-- ═══ 01 settings ═══ -->
+<section id="settings" class="chapter">
+  <p class="eyebrow reveal" data-i18n="s1.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s1.title"></h2>
+
+  <div class="grid lg:grid-cols-2 gap-6">
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s1.inspT"></h3>
+      <p class="text-[var(--muted)] leading-loose" data-i18n="s1.insp"></p>
+    </div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s1.resT"></h3>
+      <p class="text-[var(--muted)] leading-loose" data-i18n="s1.res"></p>
+    </div>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-12 mb-4 reveal" style="color:var(--amber)" data-i18n="s1.refT"></h3>
+  <div class="grid md:grid-cols-3 gap-6">
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/settings/ref-pedestrian.webp" data-i18n-alt="s1.ref.ped" alt=""><figcaption data-i18n="s1.ref.ped"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/settings/ref-linerider.webp" data-i18n-alt="s1.ref.line" alt=""><figcaption data-i18n="s1.ref.line"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/settings/ref-mario.webp" data-i18n-alt="s1.ref.mario" alt=""><figcaption data-i18n="s1.ref.mario"></figcaption></figure>
+  </div>
+
+  <div class="panel p-7 mt-12 reveal">
+    <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s1.mechT"></h3>
+    <p class="text-[var(--muted)] leading-loose" data-i18n="s1.mech"></p>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-10 mt-12 items-start">
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-4" style="color:var(--amber)" data-i18n="s1.loopT"></h3>
+      <ol class="space-y-2.5 text-sm text-[var(--muted)]">
+        <li><span class="loopnum">01</span><span data-i18n="s1.loop1"></span></li>
+        <li><span class="loopnum">02</span><span data-i18n="s1.loop2"></span></li>
+        <li><span class="loopnum">03</span><span data-i18n="s1.loop3"></span></li>
+        <li><span class="loopnum">04</span><span data-i18n="s1.loop4"></span></li>
+        <li><span class="loopnum">05</span><span data-i18n="s1.loop5"></span></li>
+        <li><span class="loopnum">06</span><span data-i18n="s1.loop6"></span></li>
+        <li><span class="loopnum">07</span><span data-i18n="s1.loop7"></span></li>
+        <li><span class="loopnum">08</span><span data-i18n="s1.loop8"></span></li>
+        <li><span class="loopnum">09</span><span data-i18n="s1.loop9"></span></li>
+      </ol>
+    </div>
+    <figure class="figure paper reveal zoomable max-w-sm mx-auto w-full"><img loading="lazy" src="assets/img/settings/receipt.webp" data-i18n-alt="s1.receiptCap" alt=""><figcaption data-i18n="s1.receiptCap"></figcaption></figure>
+  </div>
+
+  <div class="panel p-7 mt-12 reveal">
+    <h3 class="disp text-lg font-semibold tracking-widest mb-4" style="color:var(--amber)" data-i18n="s1.inputT"></h3>
+    <table class="w-full text-sm">
+      <tbody class="divide-y divide-[var(--line)]">
+        <tr><td class="py-3 pr-4 whitespace-nowrap"><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.move"></td></tr>
+        <tr><td class="py-3 pr-4"><span class="kbd">Tab</span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.tab"></td></tr>
+        <tr><td class="py-3 pr-4"><span class="kbd">Space</span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.space"></td></tr>
+        <tr><td class="py-3 pr-4"><span class="kbd">R</span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.r"></td></tr>
+        <tr><td class="py-3 pr-4"><span class="kbd" data-i18n="ctrl.mouseK"></span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.mouse"></td></tr>
+        <tr><td class="py-3 pr-4"><span class="kbd">E</span></td><td class="py-3 text-[var(--muted)]" data-i18n="ctrl.e"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ 02 iteration ═══ -->
+<section id="iteration" class="chapter band">
+  <p class="eyebrow reveal" data-i18n="s2.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s2.title"></h2>
+  <p class="text-lg leading-loose max-w-3xl reveal" style="color:var(--amber-hi)" data-i18n="s2.lead"></p>
+
+  <div class="grid lg:grid-cols-2 gap-6 mt-10">
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s2.j1t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s2.j1"></p>
+    </div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s2.j2t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s2.j2"></p>
+    </div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s2.j3t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s2.j3"></p>
+    </div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s2.j4t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s2.j4"></p>
+    </div>
+  </div>
+
+  <div class="panel p-6 mt-10 reveal">
+    <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s2.emoT"></h3>
+    <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s2.emo"></p>
+  </div>
+
+  <p class="footnote mt-10 reveal" data-i18n="gal.hint"></p>
+  <div class="columns-1 md:columns-2 lg:columns-3 gap-6 mt-3">
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-windmill.webp" data-i18n-alt="alt.scWindmill" alt=""><figcaption data-i18n="alt.scWindmill"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-mountain.webp" data-i18n-alt="alt.scMountain" alt=""><figcaption data-i18n="alt.scMountain"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-wall.webp" data-i18n-alt="alt.scWall" alt=""><figcaption data-i18n="alt.scWall"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-routes.webp" data-i18n-alt="alt.scRoutes" alt=""><figcaption data-i18n="alt.scRoutes"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-desk.webp" data-i18n-alt="alt.scDesk" alt=""><figcaption data-i18n="alt.scDesk"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-door.webp" data-i18n-alt="alt.scDoor" alt=""><figcaption data-i18n="alt.scDoor"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-wardrobe.webp" data-i18n-alt="alt.scWardrobe" alt=""><figcaption data-i18n="alt.scWardrobe"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-mirror.webp" data-i18n-alt="alt.scMirror" alt=""><figcaption data-i18n="alt.scMirror"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-corner.webp" data-i18n-alt="alt.scCorner" alt=""><figcaption data-i18n="alt.scCorner"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/iteration/scene-subtitle.webp" data-i18n-alt="alt.scSubtitle" alt=""><figcaption data-i18n="alt.scSubtitle"></figcaption></figure>
+  </div>
+</section>
+
+<!-- ═══ 03 mechanics ═══ -->
+<section id="mechanics" class="chapter">
+  <p class="eyebrow reveal" data-i18n="s3.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s3.title"></h2>
+
+  <div class="grid lg:grid-cols-2 gap-10 items-start">
+    <div>
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3 reveal" style="color:var(--amber)" data-i18n="s3.charT"></h3>
+      <p class="text-lg leading-loose reveal" style="color:var(--amber-hi)" data-i18n="s3.char"></p>
+      <p class="mt-4 text-[var(--muted)] leading-loose reveal" data-i18n="s3.charNote"></p>
+      <div class="grid grid-cols-2 gap-4 mt-7">
+        <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/mechanics/char-sketch.webp" data-i18n-alt="alt.charSketch" alt=""><figcaption data-i18n="alt.charSketch"></figcaption></figure>
+        <figure class="figure paper reveal zoomable"><img loading="lazy" src="assets/img/mechanics/char-sketch-2.webp" data-i18n-alt="alt.charSketch2" alt=""><figcaption data-i18n="alt.charSketch2"></figcaption></figure>
+      </div>
+    </div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s3.narrT"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s3.narr"></p>
+      <figure class="figure reveal zoomable mt-6"><img loading="lazy" src="assets/img/mechanics/narrative-fail.webp" data-i18n-alt="alt.narrFail" alt=""><figcaption data-i18n="alt.narrFail"></figcaption></figure>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-6 mt-10">
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s3.camT"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s3.cam"></p>
+    </div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s3.goalT"></h3>
+      <div class="space-y-3 text-sm text-[var(--muted)] leading-relaxed">
+        <p><span class="loopnum" data-i18n="s3.goal1k"></span><span data-i18n="s3.goal1"></span></p>
+        <p><span class="loopnum" data-i18n="s3.goal2k"></span><span data-i18n="s3.goal2"></span></p>
+        <p><span class="loopnum" data-i18n="s3.goal3k"></span><span data-i18n="s3.goal3"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-12 mb-4 reveal" style="color:var(--amber)" data-i18n="s3.flowT"></h3>
+  <div class="grid md:grid-cols-2 gap-6 items-start">
+    <figure class="figure paper reveal zoomable max-w-xs mx-auto w-full"><img loading="lazy" src="assets/img/mechanics/flowchart.webp" data-i18n-alt="s3.flowCap" alt=""><figcaption data-i18n="s3.flowCap"></figcaption></figure>
+    <figure class="figure paper reveal zoomable max-w-xs mx-auto w-full"><img loading="lazy" src="assets/img/mechanics/metrics.webp" data-i18n-alt="s3.metricsCap" alt=""><figcaption data-i18n="s3.metricsCap"></figcaption></figure>
+  </div>
+
+  <!-- playable demo -->
+  <div class="panel p-6 mt-12 reveal" id="demoPanel">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="disp text-lg font-semibold tracking-widest" style="color:var(--amber)" data-i18n="demo.title"></h3>
+      <span class="footnote" data-i18n="demo.badge"></span>
+    </div>
+    <canvas id="demoCv" width="900" height="340"></canvas>
+    <div class="flex items-center justify-between mt-4 flex-wrap gap-3">
+      <p class="footnote" data-i18n="demo.hint"></p>
+      <div class="flex gap-3">
+        <button class="demobtn primary" id="demoGo" data-i18n="demo.go"></button>
+        <button class="demobtn" id="demoReset" data-i18n="demo.reset"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 level ═══ -->
+<section id="level" class="chapter band">
+  <p class="eyebrow reveal" data-i18n="s4.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s4.title"></h2>
+  <p class="text-lg leading-loose max-w-3xl reveal" style="color:var(--amber-hi)" data-i18n="s4.lead"></p>
+
+  <h3 class="subh reveal" data-i18n="s4.sub1"></h3>
+  <p class="footnote mt-6 mb-2 reveal" data-i18n="s4.sub1a"></p>
+  <div class="columns-2 md:columns-3 lg:columns-5 gap-4">
+    <figure class="figure paper reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/level/sketch-room.webp" data-i18n-alt="alt.skRoom" alt=""><figcaption data-i18n="alt.skRoom"></figcaption></figure>
+    <figure class="figure paper reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/level/sketch-perspective.webp" data-i18n-alt="alt.skPersp" alt=""><figcaption data-i18n="alt.skPersp"></figcaption></figure>
+    <figure class="figure paper reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/level/sketch-windmill.webp" data-i18n-alt="alt.skWindmill" alt=""><figcaption data-i18n="alt.skWindmill"></figcaption></figure>
+    <figure class="figure paper reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/level/sketch-figure.webp" data-i18n-alt="alt.skFigure" alt=""><figcaption data-i18n="alt.skFigure"></figcaption></figure>
+    <figure class="figure paper reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/level/sketch-routes.webp" data-i18n-alt="alt.skRoutes" alt=""><figcaption data-i18n="alt.skRoutes"></figcaption></figure>
+  </div>
+  <p class="footnote mt-4 mb-2 reveal" data-i18n="s4.sub1b"></p>
+  <div class="grid md:grid-cols-3 gap-6">
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/blockout-render.webp" data-i18n-alt="alt.boRender" alt=""><figcaption data-i18n="alt.boRender"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/blockout-blender.webp" data-i18n-alt="alt.boBlender" alt=""><figcaption data-i18n="alt.boBlender"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/texture-blender.webp" data-i18n-alt="alt.texBlender" alt=""><figcaption data-i18n="alt.texBlender"></figcaption></figure>
+  </div>
+  <p class="footnote mt-6 mb-2 reveal" data-i18n="s4.sub1c"></p>
+  <div class="grid md:grid-cols-2 gap-6">
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/topdown-gray.webp" data-i18n-alt="alt.topdownGray" alt=""><figcaption data-i18n="alt.topdownGray"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/topdown-textured.webp" data-i18n-alt="alt.topdown" alt=""><figcaption data-i18n="alt.topdown"></figcaption></figure>
+  </div>
+
+  <h3 class="subh reveal" data-i18n="s4.sub2"></h3>
+  <p class="footnote mt-6 mb-2 reveal" data-i18n="s4.sub2b"></p>
+  <div class="grid md:grid-cols-2 gap-6">
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/texture-flats.webp" data-i18n-alt="alt.texFlats" alt=""><figcaption data-i18n="alt.texFlats"></figcaption></figure>
+    <figure class="figure paper reveal zoomable"><img loading="lazy" src="assets/img/level/texture-windmill.webp" data-i18n-alt="alt.texWindmill" alt=""><figcaption data-i18n="alt.texWindmill"></figcaption></figure>
+  </div>
+
+  <h3 class="subh reveal" data-i18n="s4.sub3"></h3>
+  <div class="grid md:grid-cols-2 gap-6 mt-6">
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/unity-papers.webp" data-i18n-alt="alt.unityPapers" alt=""><figcaption data-i18n="alt.unityPapers"></figcaption></figure>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/level/unity-room.webp" data-i18n-alt="alt.unityRoom" alt=""><figcaption data-i18n="alt.unityRoom"></figcaption></figure>
+  </div>
+</section>
+
+<!-- ═══ 05 art ═══ -->
+<section id="art" class="chapter">
+  <p class="eyebrow reveal" data-i18n="s5.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s5.title"></h2>
+
+  <div class="grid lg:grid-cols-2 gap-6">
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s5.dc1t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s5.dc1"></p>
+    </div>
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-base font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s5.dc2t"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s5.dc2"></p>
+    </div>
+  </div>
+
+  <p class="footnote mt-10 reveal" data-i18n="gal.hint"></p>
+  <div class="columns-1 md:columns-2 lg:columns-3 gap-6 mt-3">
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-wide.webp" data-i18n-alt="alt.roomWide" alt=""><figcaption data-i18n="alt.roomWide"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-posters.webp" data-i18n-alt="alt.roomPosters" alt=""><figcaption data-i18n="alt.roomPosters"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-desk.webp" data-i18n-alt="alt.roomDesk" alt=""><figcaption data-i18n="alt.roomDesk"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-bright.webp" data-i18n-alt="alt.roomBright" alt=""><figcaption data-i18n="alt.roomBright"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-dim.webp" data-i18n-alt="alt.roomDim" alt=""><figcaption data-i18n="alt.roomDim"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/art/room-gray.webp" data-i18n-alt="alt.roomGray" alt=""><figcaption data-i18n="alt.roomGray"></figcaption></figure>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-10 mt-10 items-start">
+    <div class="panel p-7 reveal">
+      <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s5.guideT"></h3>
+      <p class="text-sm text-[var(--muted)] leading-loose" data-i18n="s5.guide"></p>
+    </div>
+    <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/art/guidance-arrows.webp" data-i18n-alt="alt.guideArrows" alt=""><figcaption data-i18n="alt.guideArrows"></figcaption></figure>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-14 mb-6 reveal" style="color:var(--amber)" data-i18n="s5.msT"></h3>
+  <div class="timeline reveal">
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms1d"></span><p data-i18n="s5.ms1"></p></div>
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms2d"></span><p data-i18n="s5.ms2"></p></div>
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms3d"></span><p data-i18n="s5.ms3"></p></div>
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms4d"></span><p data-i18n="s5.ms4"></p></div>
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms5d"></span><p data-i18n="s5.ms5"></p></div>
+    <div class="tl-row"><span class="tl-date" data-i18n="s5.ms6d"></span><p data-i18n="s5.ms6"></p></div>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-14 mb-4 reveal" style="color:var(--amber)" data-i18n="s5.processT"></h3>
+  <figure class="figure reveal zoomable"><img loading="lazy" src="assets/img/art/process-blender.webp" data-i18n-alt="alt.processBlender" alt=""><figcaption data-i18n="alt.processBlender"></figcaption></figure>
+</section>
+
+<!-- ═══ 06 playtest ═══ -->
+<section id="playtest" class="chapter band">
+  <p class="eyebrow reveal" data-i18n="s6.eyebrow"></p>
+  <h2 class="serif text-3xl md:text-5xl font-black mt-4 mb-6 reveal" data-i18n="s6.title"></h2>
+  <p class="text-lg leading-loose max-w-3xl reveal" style="color:var(--amber-hi)" data-i18n="s6.lead"></p>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-10 mb-5 reveal" style="color:var(--amber)" data-i18n="s6.fbT"></h3>
+  <div class="grid lg:grid-cols-2 gap-6">
+    <div class="evid reveal">
+      <div class="row"><span class="k" data-i18n="s6.f1k"></span><span class="v" data-i18n="s6.f1"></span></div>
+      <div class="row"><span class="k" data-i18n="s6.u1k"></span><span class="v" data-i18n="s6.u1"></span></div>
+    </div>
+    <div class="evid reveal">
+      <div class="row"><span class="k" data-i18n="s6.f1k"></span><span class="v" data-i18n="s6.f2"></span></div>
+      <div class="row"><span class="k" data-i18n="s6.u1k"></span><span class="v" data-i18n="s6.u2"></span></div>
+    </div>
+    <div class="evid reveal">
+      <div class="row"><span class="k" data-i18n="s6.f1k"></span><span class="v" data-i18n="s6.f3"></span></div>
+      <div class="row"><span class="k" data-i18n="s6.u1k"></span><span class="v" data-i18n="s6.u3"></span></div>
+    </div>
+    <div class="evid reveal">
+      <div class="row"><span class="k" data-i18n="s6.f1k"></span><span class="v" data-i18n="s6.f4"></span></div>
+      <div class="row"><span class="k" data-i18n="s6.u1k"></span><span class="v" data-i18n="s6.u4"></span></div>
+    </div>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-12 mb-2 reveal" style="color:var(--amber)" data-i18n="s6.photoT"></h3>
+  <p class="footnote mb-3 reveal" data-i18n="gal.hint"></p>
+  <div class="columns-1 md:columns-2 gap-6">
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/playtest/photo-laptop.webp" data-i18n-alt="alt.ptLaptop" alt=""><figcaption data-i18n="alt.ptLaptop"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/playtest/photo-player.webp" data-i18n-alt="alt.ptPlayer" alt=""><figcaption data-i18n="alt.ptPlayer"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/playtest/photo-exhibition.webp" data-i18n-alt="alt.ptExhibition" alt=""><figcaption data-i18n="alt.ptExhibition"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-6"><img loading="lazy" src="assets/img/playtest/photo-crowd.webp" data-i18n-alt="alt.ptCrowd" alt=""><figcaption data-i18n="alt.ptCrowd"></figcaption></figure>
+  </div>
+
+  <h3 class="disp text-lg font-semibold tracking-widest mt-8 mb-4 reveal" style="color:var(--amber)" data-i18n="s6.mgmtT"></h3>
+  <div class="columns-2 lg:columns-4 gap-4">
+    <figure class="figure reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/playtest/mgmt-assets.webp" data-i18n-alt="alt.mgmtAssets" alt=""><figcaption data-i18n="alt.mgmtAssets"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/playtest/mgmt-files.webp" data-i18n-alt="alt.mgmtFiles" alt=""><figcaption data-i18n="alt.mgmtFiles"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/playtest/mgmt-uv.webp" data-i18n-alt="alt.mgmtUv" alt=""><figcaption data-i18n="alt.mgmtUv"></figcaption></figure>
+    <figure class="figure reveal zoomable break-inside-avoid mb-4"><img loading="lazy" src="assets/img/playtest/mgmt-grid.webp" data-i18n-alt="alt.mgmtGrid" alt=""><figcaption data-i18n="alt.mgmtGrid"></figcaption></figure>
+  </div>
+
+  <div class="panel p-7 mt-12 reveal">
+    <h3 class="disp text-lg font-semibold tracking-widest mb-3" style="color:var(--amber)" data-i18n="s6.futureT"></h3>
+    <p class="text-[var(--muted)] leading-loose" data-i18n="s6.future"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-[var(--line)]" style="background:var(--bg2)">
+  <div class="max-w-6xl mx-auto px-6 py-14 text-center">
+    <p class="disp text-xl font-semibold tracking-[.3em] reveal" style="color:var(--amber)">PAPER MAN</p>
+    <p class="serif mt-3 text-[var(--muted)] reveal" data-i18n="footer.tagline"></p>
+    <div class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-[var(--faint)] reveal">
+      <span data-i18n="footer.meta1"></span><span>·</span><span data-i18n="footer.meta2"></span><span>·</span>
+      <span class="underline decoration-dotted underline-offset-4" data-i18n="footer.video"></span>
+    </div>
+    <p class="footnote mt-8 reveal" data-i18n="footer.note"></p>
+  </div>
+</footer>
+
+</body>
+</html>
